@@ -1,0 +1,7 @@
+interface:
+  display_name: "Spurkauz · Fallprobe"
+  short_description: "Prüfe Logik, Zeitfolgen und Codes. Erstelle Offline-Krimis."
+  default_prompt: "Erstelle mit $fallprobe einen kurzen Fall für vier Personen und prüfe jede Spur."
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#16705A"
