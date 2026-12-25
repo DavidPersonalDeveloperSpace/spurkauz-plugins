@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pruefgespraech",
+  "version": "1.0.0",
+  "description": "Übe mit Rückfragen, Fundstellen und Wiederholungsplan.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Spurkauz · Prüfgespräch",
+        "shortDescription": "Übe mit Rückfragen, Fundstellen und Wiederholungsplan.",
+        "category": "Education",
+        "defaultPrompt": [
+          "Starte mit $pruefgespraech eine mündliche Übung aus meinen Notizen."
+        ],
+        "developerName": "Spurkauz",
+        "brandColor": "#A13E1A",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "longDescription": "Prüfung oder Übung mit eigenen Quellen. Speichere auf Wunsch deinen Lernstand und wiederhole fällige Fälle im Offline-Lernraum."
+      }
+    }
+  },
+  "author": {
+    "name": "Spurkauz"
+  }
+}
