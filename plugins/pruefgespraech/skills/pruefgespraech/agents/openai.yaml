@@ -1,0 +1,7 @@
+interface:
+  display_name: "Spurkauz · Prüfgespräch"
+  short_description: "Übe mit Rückfragen, Fundstellen und Wiederholungsplan."
+  default_prompt: "Starte mit $pruefgespraech eine mündliche Übung aus meinen Notizen."
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#A13E1A"
