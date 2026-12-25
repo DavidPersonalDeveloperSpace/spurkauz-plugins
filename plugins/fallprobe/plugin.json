@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fallprobe",
+  "version": "1.0.0",
+  "description": "Prüfe Logik, Zeitfolgen und Codes. Erstelle Offline-Krimis.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Spurkauz · Fallprobe",
+        "shortDescription": "Prüfe Logik, Zeitfolgen und Codes. Erstelle Offline-Krimis.",
+        "category": "Creativity",
+        "defaultPrompt": [
+          "Erstelle mit $fallprobe einen kurzen Fall für vier Personen und prüfe jede Spur."
+        ],
+        "developerName": "Spurkauz",
+        "brandColor": "#16705A",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "longDescription": "Drei Rätseltypen und ein strenger Test auf eine häufige Tabellenabkürzung. Ermittelt eindeutige Lösungen, testet jede Spur und exportiert das Spiel als HTML."
+      }
+    }
+  },
+  "author": {
+    "name": "Spurkauz"
+  }
+}
