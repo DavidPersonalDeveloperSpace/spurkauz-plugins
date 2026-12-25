@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "schnittkontrolle",
+  "version": "1.0.0",
+  "description": "Prüfe Exportordner, Ton, Untertitel und identische MP4s.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Spurkauz · Schnittkontrolle",
+        "shortDescription": "Prüfe Exportordner, Ton, Untertitel und identische MP4s.",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Prüfe mit $schnittkontrolle die fertigen Kurzvideos und ihre Untertitel in diesem Ordner."
+        ],
+        "developerName": "Spurkauz",
+        "brandColor": "#264F95",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "longDescription": "Prüft lokale MP4/SRT-Paare auf technische Mängel und Lesetempo, misst optional Lautheit und erstellt auf Wunsch einen filterbaren Bericht."
+      }
+    }
+  },
+  "author": {
+    "name": "Spurkauz"
+  }
+}
