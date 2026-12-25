@@ -1,0 +1,117 @@
+{
+  "titel": "Elf Sekunden",
+  "ort": "Seilbahn Falkengrat",
+  "akte": "Nachtfahrt 01",
+  "einleitung": "Im Film vom Seilbahnunglück fehlen elf Sekunden. Die Kamerafrau hat das ungeschnittene Original in einer der acht Frachtgondeln versteckt. Jetzt steht die Bahn still. Vor dem Sturm schafft das Bergungsteam nur eine Gondel.",
+  "frage": "Welche Gondel lasst ihr bergen?",
+  "liste": "Frachtbuch",
+  "wahl": "Gondel",
+  "spalten": [
+    "Abfahrt",
+    "Ladung",
+    "Siegel",
+    "Beleg"
+  ],
+  "zeilen": {
+    "A": [
+      "21:11",
+      "21 kg",
+      "Rot",
+      "84"
+    ],
+    "B": [
+      "21:12",
+      "17 kg",
+      "Gelb",
+      "52"
+    ],
+    "C": [
+      "21:14",
+      "19 kg",
+      "Blau",
+      "26"
+    ],
+    "D": [
+      "21:15",
+      "21 kg",
+      "Gelb",
+      "63"
+    ],
+    "E": [
+      "21:16",
+      "21 kg",
+      "Rot",
+      "64"
+    ],
+    "F": [
+      "21:17",
+      "21 kg",
+      "Rot",
+      "42"
+    ],
+    "G": [
+      "21:18",
+      "19 kg",
+      "Rot",
+      "21"
+    ],
+    "H": [
+      "21:19",
+      "23 kg",
+      "Blau",
+      "72"
+    ]
+  },
+  "spuren": [
+    {
+      "titel": "Das letzte Foto",
+      "text": "Ein Foto zeigt den Filmkoffer noch auf dem Bahnsteig. Die Uhr darüber zeigt 21:17. Sie geht genau drei Minuten vor. Frühestens in der folgenden Minute wurde der Koffer verladen. Im Frachtbuch stehen die richtigen Zeiten.",
+      "tipp": "Zieh drei Minuten ab. Die so berechnete Minute selbst zählt noch nicht.",
+      "feld": "Abfahrt",
+      "erlaubt": [
+        "21:15",
+        "21:16",
+        "21:17",
+        "21:18",
+        "21:19"
+      ],
+      "grund": "Die Stationsuhr war drei Minuten voraus. Die Fahrt muss nach 21:14 begonnen haben."
+    },
+    {
+      "titel": "Der Wiegezettel",
+      "text": "Auf dem Zettel der Kamerafrau steht »Koffer leer 16 kg. Zwei Filmdosen zu je 2,5 kg.« In ihrer Gondel lag nur dieser Koffer mit beiden Dosen. Das Frachtbuch zählt allein die Ladung.",
+      "tipp": "Beide Dosen mitrechnen. Die Gondel selbst hat hier kein Gewicht.",
+      "feld": "Ladung",
+      "erlaubt": [
+        "21 kg"
+      ],
+      "grund": "16 kg und zweimal 2,5 kg ergeben 21 kg Ladung."
+    },
+    {
+      "titel": "Der Ärmel",
+      "text": "»Ich hab mir den Mantel mit dem Wachs vom Siegel meines Koffers versaut«, sagt die Kamerafrau. Die Reinigung fand dasselbe Pigment wie auf der Signalfahne. Die ist auf einer Seite rot, auf der anderen weiß.",
+      "tipp": "Welche Farbe kommt sowohl auf der Fahne als auch im Frachtbuch vor?",
+      "feld": "Siegel",
+      "erlaubt": [
+        "Rot"
+      ],
+      "grund": "Die Fahne ist rot und weiß. Im Frachtbuch kommt von beiden Farben nur Rot vor."
+    },
+    {
+      "titel": "Die Sprachnachricht",
+      "text": "Die Kamerafrau hat euch vor dem Sturm eine Nachricht geschickt. »Die Nummer auf meinem Beleg? Die linke Ziffer ist genau doppelt so groß wie die rechte.« Dann bricht die Nachricht ab.",
+      "tipp": "Bei 82 wäre links viermal so viel wie rechts. Gesucht ist das Doppelte.",
+      "feld": "Beleg",
+      "erlaubt": [
+        "84",
+        "63",
+        "42",
+        "21"
+      ],
+      "grund": "Bei 84, 63, 42 und 21 ist die erste Ziffer das Doppelte der zweiten."
+    }
+  ],
+  "loesung": "F",
+  "ende": "Im Koffer liegt die ungeschnittene Rolle. Ihr seht die elf Sekunden dreimal an. Der Mann am Notschalter drückt den roten Knopf. Die Bahn fährt weiter. Unter der Klappe baumeln zwei durchtrennte Drähte. Der Mann, den das ganze Tal für den Unfall verantwortlich macht, hat versucht, ihn zu verhindern.",
+  "motiv": "bergbahn"
+}

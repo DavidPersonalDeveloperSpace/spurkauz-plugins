@@ -1,0 +1,64 @@
+{
+  "art": "folge",
+  "titel": "Die letzte Fähre",
+  "ort": "Anleger 7",
+  "akte": "Sturmprotokoll",
+  "einleitung": "Die Nachtfähre hat mit offener Schranke abgelegt. Im Bericht des Kapitäns heißt es, die Warnsirene sei erst auf dem Wasser angesprungen. Der Zeitstempel im Rekorder ist defekt. Fünf Geräusche sind geblieben.",
+  "frage": "In welcher Reihenfolge waren die Geräusche zu hören?",
+  "ereignisse": {
+    "A": "Schranke öffnet sich",
+    "B": "Motor springt an",
+    "C": "Münze fällt",
+    "D": "Leine fällt ins Wasser",
+    "E": "Sirene heult"
+  },
+  "loesung": "CAEBD",
+  "spuren": [
+    {
+      "titel": "Kassenrolle",
+      "text": "Die Kassiererin hörte erst die letzte Münze im Automaten. Später öffnete sich die Schranke.",
+      "tipp": "Dazwischen könnten andere Geräusche liegen.",
+      "grund": "Die Münze kommt vor der Schranke.",
+      "a": "C",
+      "b": "A",
+      "regel": "vor"
+    },
+    {
+      "titel": "Fahrgast",
+      "text": "„Als der Alarm losging, hatte der Automat die Münze schon geschluckt.“",
+      "tipp": "Was passierte vor der Sirene?",
+      "grund": "Die Münze fällt auch vor dem Alarm. Sie muss an erster Stelle stehen.",
+      "a": "C",
+      "b": "E",
+      "regel": "vor"
+    },
+    {
+      "titel": "Deckhand",
+      "text": "Zwischen dem Öffnen der Schranke und dem Aufschlag der Leine war noch mindestens ein anderes Geräusch zu hören.",
+      "tipp": "Beide Richtungen sind zunächst möglich.",
+      "grund": "Die Schranke kann nicht nach der Leine kommen. Dort bliebe nur ein Platz direkt neben ihr.",
+      "a": "A",
+      "b": "D",
+      "regel": "abstand"
+    },
+    {
+      "titel": "Anlasser",
+      "text": "Die Sirene heult. Als Nächstes springt der Motor an. Dazwischen ist kein anderes Geräusch.",
+      "tipp": "Halte diese zwei Ereignisse als Paar zusammen.",
+      "grund": "Sirene und Motor folgen direkt aufeinander.",
+      "a": "E",
+      "b": "B",
+      "regel": "direkt"
+    },
+    {
+      "titel": "Hydrofon",
+      "text": "Motorstart und Aufschlag der Leine liegen unmittelbar nebeneinander. Welcher Ton zuerst kam, verrät der Ausschnitt nicht.",
+      "tipp": "Einer der Plätze am Motor ist schon besetzt.",
+      "grund": "Vor dem Motor liegt die Sirene. Damit muss die Leine direkt danach kommen.",
+      "a": "B",
+      "b": "D",
+      "regel": "nebeneinander"
+    }
+  ],
+  "ende": "Die Sirene heulte schon vor dem Motorstart. Die Leine war noch an Land. Der Kapitän liest die rekonstruierte Reihenfolge zweimal. Dann streicht er einen Satz aus seinem Bericht und unterschreibt neu."
+}

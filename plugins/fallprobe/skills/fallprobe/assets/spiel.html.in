@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Fallprobe · Spurkauz</title>
+<style>
+.hero.plain .art,.hero.plain:after{display:none}.hero.plain .wrap>*{width:auto;max-width:760px}
+*{box-sizing:border-box}
+:root{--ink:#172e30;--muted:#54665f;--paper:#f8f4e9;--orange:#ab3920;--rule:#d3d0be;--gold:#ffaf63}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,summary:focus-visible,tr:focus-within{outline:3px solid #ca5a37;outline-offset:3px}
+button:disabled{opacity:.57;cursor:default}
+.wrap{width:min(1120px,91%);margin:auto}
+header,footer,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:67px}header strong{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.7px}
+.tools button,footer button{font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.tools button:hover,footer button:hover{color:var(--orange)}
+.hero{background:#142c2f;color:#fff4d8;position:relative;overflow:hidden;isolation:isolate}
+.hero .wrap{position:relative;padding:38px 0 42px}
+.hero .art{position:absolute;height:100%;width:57%;right:0;top:0;z-index:-1}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#142c2f 43%,transparent 66%);z-index:-1}
+.cap,.id,th,.read,footer span{font:600 12px/1.35 "SFMono-Regular",Consolas,monospace;text-transform:uppercase;letter-spacing:1.55px}
+.cap{color:var(--orange)}
+.hero .cap{color:var(--gold);max-width:57%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.08;letter-spacing:-.04em}
+h1{font-size:clamp(54px,6.1vw,90px);margin:10px 0 16px;max-width:59%;text-wrap:balance;overflow-wrap:anywhere}
+.hero p{width:53%;font-size:17px;max-width:540px;line-height:1.55;text-wrap:pretty}
+main{display:grid;grid-template-columns: .87fr 1.13fr;gap:6.5%;padding:36px 0 30px}
+h2{font-size:34px}p.sub{margin:9px 0 20px;max-width:49ch;color:var(--muted);font-size:15px}
+.read{color:var(--muted);letter-spacing:.5px}
+#cards{border-top:1px solid var(--ink)}
+.card{width:100%;padding:16px 3px;display:grid;grid-template-columns:42px 1fr 30px;text-align:left;gap:12px;align-items:center;border-bottom:1px solid var(--rule)}
+.card:hover{background:#eee9d9}.card:hover b{transform:translateX(3px)}
+.id{border:1px solid #b0b3a5;padding:7px 0;text-align:center;border-radius:2px;letter-spacing:1px}
+.card strong{font:normal 22px/1.18 Georgia,serif;letter-spacing:-.4px}
+.card b{font-weight:normal;font-size:22px;text-align:right}
+.seen .id{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seen b{font-size:17px}
+#list{min-width:0} .scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+th{font-size:11px;color:var(--muted);letter-spacing:.65px;padding:8px 7px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+td{padding:7px;border-bottom:1px solid var(--rule);font-size:15px}
+tbody tr{cursor:pointer}tbody tr:hover{background:#efeada}tr.picked{background:#ffdfb6}
+label{cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700}
+input{margin:0;accent-color:var(--orange);height:17px;width:17px}
+.primary{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:19px;padding:14px 18px;font-size:16px;font-weight:600;background:var(--orange);color:white;border-radius:4px}
+.primary:not(:disabled):hover{background:#8a311c}
+.primary:after{content:"→";font-size:22px;line-height:1}
+footer{padding:19px 0 22px;border-top:1px solid var(--rule);color:var(--muted)}
+footer span{font-size:10px;letter-spacing:.8px}
+dialog{background:var(--paper);padding:30px;border:0;border-top:6px solid var(--orange);color:var(--ink);width:min(480px,91%);max-height:88dvh;box-shadow:0 12px 64px #08151966;border-radius:3px}
+dialog::backdrop{background:#08191ed4}
+dialog h2{margin:14px 0 18px;overflow-wrap:anywhere}
+dialog p{font-size:18px;line-height:1.55}
+dialog .line button{font-size:24px;width:28px;line-height:1.15}
+dialog details{margin-top:18px;border-top:1px solid var(--rule);padding-top:13px;font-size:15px}
+summary{font-weight:600;cursor:pointer}details p,details li{margin-top:10px;font-size:16px}ol{padding-left:22px}
+#paper{display:none}
+@media(max-width:890px){main{gap:4%}.hero .art{width:55%}.hero p{font-size:16px}.card strong{font-size:19px}.card{gap:9px;grid-template-columns:37px 1fr 22px}}
+@media(max-width:760px){
+header{height:55px}header strong{font-size:17px}.tools button{font-size:13px}
+.hero .wrap{padding:21px 0 18px}.hero:after{background:linear-gradient(0deg,#142c2f 0%,transparent 27%)}.hero .art{height:146px;width:100%;position:relative;display:block;margin:0 auto}
+.hero .cap,.hero p,h1{max-width:none;width:100%}.hero p{font-size:15px}h1{font-size:clamp(42px,11vw,62px);margin:8px 0 10px}.cap{font-size:11px}
+main{display:block;padding:26px 0 22px}#list{margin-top:30px}h2{font-size:29px}p.sub{margin:7px 0 14px}
+.card{padding:12px 2px}.card strong{font-size:20px}dialog{padding:22px}
+th{padding:8px 4px;letter-spacing:0;font-size:10px}td{padding:10px 4px;font-size:14px}label{gap:6px}
+footer span{max-width:55%}footer button{white-space:nowrap}
+}
+@media(max-width:360px){td{font-size:13px}th{font-size:9px}td,th{padding-left:2px;padding-right:2px}label{gap:4px}}
+@media print{
+@page{size:A4;margin:13mm}
+body{background:white;color:black;font-size:11pt}
+.wrap{width:100%}header,.hero:after,.hero .art,.tools,footer,#roles,#go,dialog,dialog[open],input{display:none!important}
+.hero,.hero .cap{color:black;background:none}.hero .wrap{padding:0 0 12px}.hero p,.hero .cap,h1{width:100%;max-width:none}.hero p{font-size:11pt}
+h1{font-size:32pt;margin:6px 0}main{display:block;padding:0}#list{margin:0}h2{font-size:20pt}
+.sub{margin:3px 0 7px!important}th,td{font-size:10pt;padding:4px}.picked{background:white!important}.scroll{overflow:visible}
+#paper{display:grid;grid-template-columns:1fr 1fr;margin-top:22px}
+#paper article{border:1px dashed #666;padding:12px;break-inside:avoid}
+#paper h3{font-size:15pt;margin-bottom:8px}#paper p{font-size:10.5pt}
+}
+</style>
+</head>
+<body>
+<header class="wrap"><strong><svg width="32" height="27" viewBox="0 0 36 30" aria-hidden="true"><path fill="#183538" d="M1 27 16 2l6 10 4-6 10 21z"/><path fill="#f8f4e9" d="m10 15 6-10 5 9-5-3-3 5z"/><circle fill="#b53f23" cx="30" cy="4" r="4"/></svg>Fallprobe</strong><div class="tools"><button id="print">Karten drucken</button></div></header>
+<section class="hero"><div class="wrap"><div class="cap" id="location"></div><h1></h1><p id="intro"></p></div>
+<svg class="art" viewBox="0 0 680 342" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8af6a"/><stop offset="1" stop-color="#fbe8b6"/></linearGradient>
+<pattern id="grain" width="4" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h1m1 3h1" stroke="#362220" opacity=".14"/></pattern>
+<path id="pine" d="M0 0l-3 16 2-1-5 15 3-2-6 17 4-3-7 18 10-4v8h4v-8l10 4-7-18 4 3-6-17 3 2-5-15 2 1z"/>
+<g id="wood"><use href="#pine" x="0" y="12"/><use href="#pine" x="15" y="20"/><use href="#pine" x="30"/><use href="#pine" x="44" y="10"/><use href="#pine" x="56" y="21"/><use href="#pine" x="65" y="6"/><use href="#pine" x="79" y="19"/></g>
+</defs>
+<rect width="680" height="342" fill="url(#sky)"/>
+<circle cx="451" cy="131" r="86" fill="#fff1bc"/>
+<path fill="#d98753" d="M0 188 130 81l77 72 33-16 96 87 70-67 31 16 74-89 16 14 29-19 38-41 86 91v213H0Z"/>
+<path fill="#fff0bc" d="m453 152 58-68 16 14 29-19 38-41 46 49-41-22-9 14-13-3-20 27-16-2-17 20-9-17-24 32-1-10Z"/>
+<path fill="#678176" d="M0 55 84 19l21 32 41-24 78 124 31-39 110 112 57-29 48 10 84-68 31 12 95-79v282H0Z"/>
+<path fill="#fae6b5" d="m170 191 85-79 60 60-52-28-10 19-14-14-18 20 2-11z"/>
+<path fill="#315759" d="m0 96 103-48 109 137 44-6 101 65 68 13 89-62 44-8 122-61v216H0Z"/>
+<path d="M0 0 Q306 115 680 160 M0 -6 Q306 109 680 154" stroke="#13282d" fill="none" stroke-width="2.5"/>
+<g transform="translate(371 106)" stroke="#162b30" stroke-width="4" stroke-linejoin="round">
+<path d="M-19-9 19 0 M-5-7 9 23 1 36 1 46" fill="none" stroke-width="6"/><circle cx="-13" cy="-7" r="5"/><circle cx="13" cy="-2" r="5"/>
+<path fill="#bb3923" d="M-36 49-24 42h48l13 7 6 36-9 24h-67l-10-24z"/>
+<path fill="#132a2e" d="M-29 108h59v6h-59zM-36 54h73l5 30h-83z"/>
+<path fill="#f5d490" stroke="none" d="M-32 58h14v22h-18zm20 0h24v22h-24zm30 0h14l4 22H18z"/><path d="M-39 90h78" stroke="#ffb05e" stroke-width="3"/><path d="M0 59v22"/>
+</g>
+<g fill="#1e3e40"><use href="#wood" x="140" y="180"/><use href="#wood" x="220" y="221"/><use href="#wood" x="272" y="232"/><use href="#wood" x="449" y="229"/><use href="#wood" x="536" y="205"/><use href="#wood" x="608" y="174"/><path d="m0 192 155 17 222 80 165-41 138-56v150H0z"/></g>
+<g fill="#142c2f"><use href="#wood" transform="translate(115 126) scale(2.4)"/><use href="#wood" transform="translate(526 243) scale(1.7)"/><use href="#wood" transform="translate(620 116) scale(3.2)"/><path d="M0 154 244 255 442 330 680 255v87H0z"/></g>
+<rect width="680" height="342" fill="url(#grain)"/>
+</svg></section>
+<main class="wrap">
+<section id="roles"><div class="line"><h2>Eure Spuren</h2><span class="read" id="progress"></span></div>
+<p class="sub">Öffnet reihum je eine Karte. Erzählt den anderen, was ihr herausgefunden habt. Allein könnt ihr alle Spuren lesen.</p>
+<div id="cards"></div></section>
+<section id="list"><h2 id="ledger"></h2><p class="sub" id="question"></p><div class="scroll"><table><thead><tr id="labels"></tr></thead><tbody></tbody></table></div>
+<button class="primary" id="go" disabled>Trefft eure Wahl</button></section>
+<section id="paper"></section>
+</main>
+<footer class="wrap"><span>Spurkauz &nbsp; / &nbsp; Fallprobe</span><button id="restart">Neu beginnen</button></footer>
+<dialog aria-labelledby="heading"><div class="line"><div class="cap" id="over"></div><button id="close" aria-label="Schließen">×</button></div>
+<h2 id="heading"></h2><p id="story"></p><div id="more"></div><button class="primary" id="next"></button></dialog>
+<script type="application/json" id="payload">@@DATEN@@</script>
+<script>
+"use strict";
+const d=JSON.parse(document.getElementById("payload").textContent);
+const $=q=>document.querySelector(q);
+function add(parent,tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;parent.append(el);return el}
+document.title=d.titel+" · Fallprobe von Spurkauz";
+if(d.motiv!=="bergbahn")$(".hero").classList.add("plain");
+for(const [q,v] of Object.entries({"#location":d.ort+" / "+d.akte,"h1":d.titel,"#intro":d.einleitung,"#ledger":d.liste,"#question":d.frage}))$(q).textContent=v;
+const dialog=$("dialog"),go=$("#go"),read=new Set();
+function popup(kicker,title,text,action){
+  $("#over").textContent=kicker;$("#heading").textContent=title;$("#story").textContent=text;
+  $("#next").textContent=action;$("#more").replaceChildren();dialog.showModal();dialog.scrollTop=0;
+}
+function extra(summary){const det=add($("#more"),"details");add(det,"summary",summary);return det}
+function progress(){$("#progress").textContent=read.size+" / "+d.spuren.length+" gelesen"}
+$("#close").onclick=$("#next").onclick=()=>dialog.close();
+d.spuren.forEach((s,i)=>{
+  const card=add($("#cards"),"button");card.className="card";
+  const n=String(i+1).padStart(2,"0");
+  add(card,"span",n).className="id";add(card,"strong",s.titel);
+  const mark=add(card,"b","→");mark.setAttribute("aria-hidden","true");
+  card.onclick=()=>{
+    read.add(i);card.classList.add("seen");mark.textContent="✓";progress();
+    popup("Spur "+n,s.titel,s.text,"Karte schließen");add(extra("Einen Tipp lesen"),"p",s.tipp);
+  };
+  const page=add($("#paper"),"article");add(page,"h3",n+" · "+s.titel);add(page,"p",s.text);
+});
+for (const name of [d.wahl,...d.spalten]) add($("#labels"),"th",name).scope="col";
+let pick=null;
+for(const [key,cells] of Object.entries(d.zeilen)){
+  const row=add($("tbody"),"tr"),label=add(add(row,"td"),"label"),input=add(label,"input");
+  input.type="radio";input.name="pick";input.value=key;input.setAttribute("aria-label",d.wahl+" "+key);add(label,"span",key);
+  cells.forEach(value=>add(row,"td",value));
+  row.onclick=e=>{if(!e.target.closest("label"))input.click()};
+  input.onchange=()=>{
+    pick=key;go.disabled=false;go.textContent=d.wahl+" "+key+" überprüfen";
+    document.querySelectorAll("tbody tr").forEach(r=>r.classList.toggle("picked",r===row));
+  };
+}
+go.onclick=()=>{
+  if(pick===null)return;
+  if(pick!==d.loesung){
+    const i=d.spuren.findIndex(s=>!s.erlaubt.includes(d.zeilen[pick][d.spalten.indexOf(s.feld)]));
+    popup(d.wahl+" "+pick,"Da stimmt etwas nicht.","Schaut euch noch einmal die Spur „"+d.spuren[i].titel+"“ an. Welcher Eintrag in dieser Zeile passt nicht dazu?","Weiter ermitteln");return;
+  }
+  popup(d.wahl+" "+pick+" · Fall gelöst","Ihr habt es geschafft.",d.ende,"Zurück zum Fall");
+  const list=add(extra("Den Lösungsweg ansehen"),"ol");
+  d.spuren.forEach(s=>add(list,"li",s.grund));
+};
+$("#restart").onclick=()=>{
+  pick=null;read.clear();progress();go.disabled=true;go.textContent="Trefft eure Wahl";
+  document.querySelectorAll(".card").forEach(c=>{c.classList.remove("seen");c.querySelector("b").textContent="→"});
+  document.querySelectorAll("tbody tr").forEach(r=>{r.classList.remove("picked");r.querySelector("input").checked=false});
+  window.scrollTo(0,0);
+};
+$("#print").onclick=()=>window.print();progress();
+</script>
+</body>
+</html>

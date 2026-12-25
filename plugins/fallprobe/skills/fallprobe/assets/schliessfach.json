@@ -1,0 +1,58 @@
+{
+  "art": "code",
+  "titel": "Postlagernd",
+  "ort": "Paketamt 12",
+  "akte": "Nachtexpress",
+  "einleitung": "Ein Bote hat den Umschlag mit den Originalnegativen in ein Schließfach gelegt. Kurz vor dem Abtransport findet ihr im Papierkorb die fünf letzten Fehlversuche. Das Gerät vermerkt Treffer an der richtigen und an der falschen Position getrennt.",
+  "frage": "Welcher Code öffnet das Fach?",
+  "stellen": 3,
+  "loesung": "582",
+  "spuren": [
+    {
+      "titel": "Erste Quittung",
+      "text": "Die Kontrolllampe bleibt dunkel.",
+      "tipp": "Streiche diese drei Ziffern ganz.",
+      "grund": "1, 0 und 6 kommen nicht vor.",
+      "versuch": "106",
+      "treffer": 0,
+      "versetzt": 0
+    },
+    {
+      "titel": "Eselsohr",
+      "text": "Auf dem Rand steht „Eine saß schon richtig.“",
+      "tipp": "Vergleiche zuerst die beiden Versuche ohne Treffer.",
+      "grund": "9 und 1 sind ausgeschlossen. Also steht die 5 vorn.",
+      "versuch": "591",
+      "treffer": 1,
+      "versetzt": 0
+    },
+    {
+      "titel": "Blauer Durchschlag",
+      "text": "Zwei Ziffern sind im Code enthalten. Nur eine steht richtig.",
+      "tipp": "Die erste Stelle gehört bereits der 5. Prüfe, wo die 2 hinpasst.",
+      "grund": "Mit der letzten Quittung folgt, dass 2 enthalten sein muss. Wäre 4 an zweiter Stelle richtig, müsste 2 an dritter Stelle ebenfalls richtig sein. Das ist ausgeschlossen.",
+      "versuch": "842",
+      "treffer": 1,
+      "versetzt": 1
+    },
+    {
+      "titel": "Zerrissener Streifen",
+      "text": "Auch hier gab es keinen einzigen Treffer.",
+      "tipp": "Welche Ziffer aus der zweiten Quittung fällt hier weg?",
+      "grund": "6, 9 und 3 sind ausgeschlossen.",
+      "versuch": "693",
+      "treffer": 0,
+      "versetzt": 0
+    },
+    {
+      "titel": "Letzter Versuch",
+      "text": "Eine einzige Ziffer stimmt und steht am falschen Platz.",
+      "tipp": "Von 8 und 4 kann höchstens eine im Code vorkommen.",
+      "grund": "Von 8 und 4 bleibt nur 8. Sie rückt auf Platz zwei. Die 2 steht richtig auf Platz drei.",
+      "versuch": "874",
+      "treffer": 0,
+      "versetzt": 1
+    }
+  ],
+  "ende": "Hinter dem Umschlag liegt ein Kontaktabzug. Auf jedem Bild ist derselbe Bote zu sehen. Jemand hat seine Route seit Wochen fotografiert. Auf der Rückseite steht „Für den Fall, dass ich nicht zurückkomme.“"
+}
