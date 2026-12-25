@@ -1,0 +1,44 @@
+{
+  "name": "spurkauz",
+  "interface": {
+    "displayName": "Spurkauz"
+  },
+  "plugins": [
+    {
+      "name": "fallprobe",
+      "source": {
+        "source": "local",
+        "path": "./plugins/fallprobe"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    },
+    {
+      "name": "schnittkontrolle",
+      "source": {
+        "source": "local",
+        "path": "./plugins/schnittkontrolle"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "pruefgespraech",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pruefgespraech"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    }
+  ]
+}
