@@ -1,0 +1,315 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Spurkauz · Prüfgespräch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142438;background:#fbf9f1;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main,header,footer{width:min(1060px,91%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:18px 0;font-weight:720;font-size:21px;letter-spacing:-.7px}footer{margin-top:32px;padding:20px 0 42px;border-top:1px solid #bec5c7;font-size:14px}form{margin:0}button,select,input,textarea,.file{font:inherit;color:inherit;padding:10px 13px;border:1px solid #c0c6c6;background:white;border-radius:7px;max-width:100%}button,select,.file,summary{cursor:pointer;font-size:15px;font-weight:650}button:hover:enabled,.file:hover{background:#ffdf98;color:#142438}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #247a8f;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(32px,5vw,62px)/1.12 Georgia,serif;letter-spacing:-.04em}h2{font-size:30px;margin:12px 0}article p,.desc{margin:12px 0;color:#475365}.hero{background:#142438;color:white;padding:clamp(23px,4vw,47px);border-radius:16px;position:relative;overflow:hidden}.hero h1{max-width:660px;margin:10px 0 22px}.hero p{max-width:58ch;color:#fff4ea}.hero svg{position:absolute;right:4%;top:10%;width:24%;height:80%}.hero label,.hero select{color:#142438}.hero .row{justify-content:flex-start}.hero button{background:#ffbf96;color:#142438;border-color:transparent}.hero strong{color:#ffbf96}.hero .row{margin-top:24px}
+strong,.tag{font:700 12px/1.4 Menlo,monospace;text-transform:uppercase;letter-spacing:1px}.tag{color:#9e3f20}
+.columns{display:grid;grid-template-columns:58% 37%;gap:5%;margin-top:26px}article{min-width:0}article+article{align-self:start;border-radius:12px;background:#f2ecdc;padding:20px}.entry{padding:13px 0;border-top:1px solid #cdd1c8;overflow-wrap:anywhere}.entry b{font-size:18px}.entry p{margin:3px 0}.entry small{font-weight:600}.entry span{font-size:14px}
+button.primary{color:white;background:#142438;border-color:#142438}input[type=checkbox]{vertical-align:middle;width:18px;height:18px}form label{display:block;font-weight:600}textarea,form input{width:100%;margin:5px 0 15px}textarea{resize:vertical}dialog{border:none;border-radius:14px;background:#fbf9f1;color:inherit;width:min(92vw,600px);max-height:90dvh;padding:25px}dialog::backdrop{background:#142438bf}
+#session{width:min(100%,760px);margin:22px auto 0}#session h1{font-size:clamp(30px,3.8vw,47px);margin:20px 0;line-height:1.16}#session p{white-space:pre-wrap}#session,#session h1,details{overflow-wrap:anywhere}#extra,#key,#source{background:#efeadd;border-radius:10px;padding:18px;margin:15px 0}#key{background:#dcefe5}#key p{margin:8px 0}.buttons{display:flex;flex-wrap:wrap;gap:9px}.note{font-size:14px;color:#465367}#message{font-weight:600;color:#863813;margin-bottom:12px}#message:empty{display:none}#clock{font:600 19px Menlo,monospace}#trail{font-size:14px}#bytopic{margin:17px 0;font-size:14px;overflow-wrap:anywhere}#bytopic div{border-bottom:1px solid #d2cdbc;padding:8px 0}#bytopic meter{display:block;width:100%;height:13px;margin:6px 0}#advice,#material,#trail{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:940px){.hero svg{display:none}.columns{grid-template-columns:1fr;gap:20px}}@media(max-width:560px){header{font-size:18px}header button{font-size:13px}.hero{padding:22px}.hero .row{gap:9px}.hero .row>*{flex:1 0 auto}h2{font-size:26px}}
+</style></head>
+<body><header>Spurkauz · Prüfgespräch<button id="new">Eigene Karte</button></header>
+<main><div role="status" id="message"></div>
+<div id="home"><div class="hero"><strong id="headline"></strong><h1>Was ändert sich,<br>wenn ein Detail kippt?</h1>
+<p>Übe mit dem fiktiven Atelier Nord oder importiere dein eigenes Fach. Sprich deine Antwort aus. Danach vergleichst du sie selbst mit der Quelle.</p>
+<div class="row"><select id="mode" aria-label="Modus"><option>Üben</option><option>Prüfung</option></select>
+<select id="length" aria-label="Anzahl"><option value="3">3 Fragen</option><option value="1">1 Frage</option><option value="6">6 Fragen</option><option value="300">Alle</option></select>
+<button id="begin">Runde starten →</button></div>
+<svg viewBox="0 0 240 230" aria-hidden="true"><g transform="rotate(13 108 118)"><rect x="51" y="34" width="157" height="174" rx="8" fill="#ffbc43"/></g><g transform="rotate(-8 108 118)" stroke="#142438" stroke-width="5"><rect x="24" y="24" width="160" height="182" rx="8" fill="#ffc1a3"/><path d="M47 58H154M47 79H118M47 100H138M47 175H115" stroke-width="6"/><path fill="#fffcf3" d="M88 128L110 149L152 109L164 121L110 175L76 141Z"/></g></svg></div>
+<div class="columns"><article><div class="row"><h2>Dein Wiederholungsplan</h2><button id="review">Fällige üben</button></div>
+<p class="note">Offene Antworten kommen früher zurück. Eine normale Runde enthält bei Bedarf auch noch nicht fällige Karten.</p><div id="agenda"></div>
+<details><summary>Verlauf anzeigen</summary><div id="trail"></div></details></article>
+<article><strong>Dein Lernstand</strong><h2 id="weak"></h2><p id="advice"></p><button id="focus">Schwächen üben</button><div id="bytopic"></div>
+<details><summary style="margin-top:17px">Lernstoff vorher lesen</summary><div id="material"></div></details>
+<p class="note">Die Prüfung sammelt erst alle Antworten. In beiden Modi bewertest du dich selbst. Der Timer zählt die Gesprächszeit. Ungelöste Fragen bleiben offen.</p></article></div></div>
+<section id="session" hidden><div class="row"><strong class="tag" id="stage"></strong><span id="clock"></span><button id="quit">Beenden</button></div>
+<h1 tabindex="-1" id="q"></h1><div id="source" hidden></div>
+<label for="notes">Antwort oder Stichworte</label><textarea rows="3" id="notes" placeholder="Nur für diese Runde, auch mündlich möglich."></textarea>
+<div id="extra" hidden><strong>Nachfrage</strong><p id="variant"></p><label for="second">Deine Ergänzung</label><textarea id="second" rows="2"></textarea></div>
+<div class="buttons"><button id="hint">Quelle ansehen</button><button class="primary" id="next"></button></div>
+<section id="key" hidden><strong>Mit der Quelle abgleichen</strong><p id="answer"></p><p id="ref"></p><p class="note">Was konntest du ohne Hilfe begründen? Prüfe auch die veränderte Bedingung.</p>
+<div class="buttons" id="grades"></div></section></section>
+</main>
+<footer><span id="store"><label><input id="remember" type="checkbox"> Auf diesem Gerät merken</label></span>
+<div class="buttons" id="files"><button id="backup">Lernstand exportieren</button><button id="load">JSON laden</button><input id="file" type="file" accept=".json" hidden><button id="clear">Zurücksetzen</button></div>
+<div>Die Speicherung ist freiwillig. Der Export enthält Karten, Quellen, Datum und Bewertungen. Persönliche Antworten werden weder in der Kartei noch im Export abgelegt. Sichere deinen Stand vor einem Gerätewechsel als JSON.</div></footer>
+<dialog id="edit"><form id="form"><div class="row"><h2>Eigene Karte</h2><button type="button" id="close">Schließen</button></div>
+<div id="fields"></div><label><input type="checkbox" id="own"> Mit dieser Karte eine neue Kartei beginnen</label><p class="note">Beim Neubeginn wird die aktuelle Kartei nach Bestätigung ersetzt. Vorher bei Bedarf exportieren.</p><button class="primary">Karte hinzufügen</button></form></dialog>
+<script type="application/json" id="demo">[
+  {
+    "id": "atelier-1",
+    "thema": "Ausleihe",
+    "stelle": "§ 1 · Ausleihe",
+    "quelle": "Mitglieder dürfen bis zu vier Stunden fahren. Längere Fahrten brauchen vor Abfahrt die Zustimmung der Leitung. Bei einer offiziellen Ausstellung genügt stattdessen der Eintrag im Ausstellungsplan.",
+    "frage": "Sam ist Mitglied. Die Bremsen sind im Buch bestätigt. Im Plan steht die offizielle Ausstellung. Darf Sam ohne weitere Zustimmung fünf Stunden fahren?",
+    "nachfrage": "Was ändert sich bei einer privaten Ausstellung?",
+    "loesung": "Ja. Die Fahrt dauert länger als vier Stunden, der Planeintrag ersetzt aber die Zustimmung. Bei einer privaten Ausstellung greift diese Ausnahme nicht."
+  },
+  {
+    "id": "atelier-2",
+    "thema": "Rückgabe",
+    "stelle": "§ 3 · Rückgabe",
+    "quelle": "Bis 20 Uhr gehört der Schlüssel in die rote Box. Bei einem Defekt nimmt der Abenddienst ihn entgegen und vermerkt die Uhrzeit. Eine Nachricht allein genügt nicht.",
+    "frage": "Die Box klemmt. Lea schickt dem Abenddienst um 19:50 Uhr ein Foto und nimmt den Schlüssel mit. Genügt das?",
+    "nachfrage": "Der Abenddienst nimmt ihn ab, vergisst aber die Zeit. Was fehlt?",
+    "loesung": "Die Nachricht ersetzt die Übergabe nicht. Der Dienst muss den Schlüssel entgegennehmen und die Uhrzeit vermerken. Im zweiten Fall fehlt der Vermerk."
+  },
+  {
+    "id": "atelier-3",
+    "thema": "Abholung",
+    "stelle": "§ 2 · Abholung",
+    "quelle": "Vor der Fahrt muss das Mitglied den Bremsentest im Fahrtenbuch bestätigen. Das gilt auch bei Ausstellungen. Ohne Bestätigung bleibt das Rad im Hof.",
+    "frage": "Ivos Ausstellung steht im Plan. Er hat die Bremsen getestet. Das Buch ist leer. Kann er fahren?",
+    "nachfrage": "Und wenn die Fahrt nur zehn Minuten dauert?",
+    "loesung": "Erst nach Bestätigung im Fahrtenbuch. Weder ein Planeintrag noch eine kurze Fahrt ersetzen sie."
+  },
+  {
+    "id": "atelier-4",
+    "thema": "Ausleihe",
+    "stelle": "§ 1 · Ausleihe",
+    "quelle": "Mitglieder dürfen bis zu vier Stunden fahren. Längere Fahrten brauchen vor Abfahrt die Zustimmung der Leitung. Bei einer offiziellen Ausstellung genügt stattdessen der Eintrag im Ausstellungsplan.",
+    "frage": "Ein Mitglied will nach bestätigtem Test für genau vier Stunden zum Markt. Muss die Leitung zustimmen?",
+    "nachfrage": "Was ändert sich bei vier Stunden und einer Minute?",
+    "loesung": "Genau vier Stunden sind noch erlaubt. Für die zusätzliche Minute ist die vorherige Zustimmung erforderlich. Der Markt ist keine offizielle Ausstellung."
+  },
+  {
+    "id": "atelier-5",
+    "thema": "Quellenkritik",
+    "stelle": "§ 3 · Rückgabe",
+    "quelle": "Bis 20 Uhr gehört der Schlüssel in die rote Box. Bei einem Defekt nimmt der Abenddienst ihn entgegen und vermerkt die Uhrzeit. Eine Nachricht allein genügt nicht.",
+    "frage": "Wie hoch ist laut Hausregel die Gebühr für eine Stunde Verspätung?",
+    "nachfrage": "Darfst du daraus schließen, dass die Rückgabe kostenlos ist?",
+    "loesung": "Das Reglement nennt keinen Betrag. Ob eine Gebühr existiert, bleibt offen. Null Euro wären ebenfalls eine unbelegte Angabe."
+  },
+  {
+    "id": "atelier-6",
+    "thema": "Rückgabe",
+    "stelle": "§ 3 · Rückgabe",
+    "quelle": "Bis 20 Uhr gehört der Schlüssel in die rote Box. Bei einem Defekt nimmt der Abenddienst ihn entgegen und vermerkt die Uhrzeit. Eine Nachricht allein genügt nicht.",
+    "frage": "Die Box funktioniert. Noa gibt den Schlüssel um 19:45 Uhr dennoch beim Dienst ab. Ist die vorgesehene Regel erfüllt?",
+    "nachfrage": "Welche Tatsache müsste sich ändern, damit die Übergabe mit Zeitvermerk passt?",
+    "loesung": "Die Ausnahme setzt einen Defekt voraus. Bei funktionierender Box ist die vorgesehene Rückgabe dort. Mit Defekt ist Übergabe samt Zeitvermerk vorgesehen."
+  }
+]
+</script>
+<script>
+"use strict";
+// Lokale Kalendertage. UTC-Arithmetik verhindert Verschiebungen an Zeitumstellungen.
+const labels=["offen","mit Hilfe","nach Nachfrage","selbständig"];
+const fields=["thema","stelle","quelle","frage","nachfrage","loesung"];
+function day(d=new Date()){
+  return [String(d.getFullYear()).padStart(4,"0"),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+}
+function plus(date,n){
+  const t=new Date(date+"T00:00:00Z");
+  t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10);
+}
+function checked(raw){
+  const fail=reason=>{throw new Error(reason)};
+  if(!raw||raw.version!==1||!Array.isArray(raw.karten)||!Array.isArray(raw.verlauf)
+    ||raw.karten.length<1||raw.karten.length>300||raw.verlauf.length>20000)fail("Bitte eine Lernkartei mit 1–300 Karten und höchstens 20.000 Einträgen wählen.");
+  const ids=new Set();
+  const karten=raw.karten.map(c=>{
+    if(!c||typeof c.id!=="string"||!/^[a-z0-9_-]{1,48}$/i.test(c.id)||ids.has(c.id))fail("Kartenkennung fehlt oder ist doppelt.");
+    ids.add(c.id);
+    const card={id:c.id};
+    for(const k of fields){
+      if(typeof c[k]!=="string"||!c[k].trim()||c[k].length>3000)fail("Ungültiges Feld in einer Karte ("+k+").");
+      card[k]=c[k].trim();
+    }
+    return card;
+  });
+  let prior="";
+  const verlauf=raw.verlauf.map(r=>{
+    if(!r||!ids.has(r.id)||!Number.isInteger(r.stand)||r.stand<0||r.stand>3||
+      typeof r.tag!=="string"||!/^20\d\d-\d\d-\d\d$/.test(r.tag)||!Number.isFinite(Date.parse(r.tag))||
+      plus(r.tag,0)!==r.tag||r.tag<prior||r.tag>day())fail("Ungültiges Datum, unbekannte Karte oder ungültiger Stand.");
+    prior=r.tag;return {id:r.id,tag:r.tag,stand:r.stand};
+  });
+  return {version:1,karten,verlauf};
+}
+function schedule(state,today=day()){
+  const latest=new Map();
+  for(const rec of state.verlauf){
+    const prev=latest.get(rec.id);
+    const streak=rec.stand===3?Math.min(5,(prev?.streak||0)+(prev?.tag===rec.tag&&prev?.streak?0:1)):0;
+    const days=streak?[0,3,7,14,30,60][streak]:[1,1,2][rec.stand];
+    latest.set(rec.id,{...rec,streak,due:plus(rec.tag,days)});
+  }
+  return state.karten.map((card,index)=>{
+    const rec=latest.get(card.id);
+    return {card,index,due:rec?.due||today,stand:rec?.stand??-1,count:rec?.streak||0,tag:rec?.tag||""};
+  }).sort((a,b)=>a.due.localeCompare(b.due)||(a.stand<0?4:a.stand)-(b.stand<0?4:b.stand)||a.index-b.index);
+}
+if(typeof module!=="undefined")module.exports={checked,schedule,day,plus,labels};
+
+const el=id=>document.getElementById(id);
+const show=(id,on)=>el(id).hidden=!on;
+const put=(id,t)=>el(id).textContent=t;
+const add=(parent,tag,t,cl="")=>{const b=document.createElement(tag);b.className=cl;b.textContent=t;parent.append(b);return b};
+const demo=()=>checked({version:1,karten:JSON.parse(el("demo").textContent),verlauf:[]});
+const storageKey="spurkauz.lernen.1";
+let state=demo(), queue=[], exam=false, pos=0, phase="", reviewed=0, timer, start=0, seconds=0;
+const dateText=t=>t.split("-").reverse().join(".");
+function save(){
+  if(!el("remember").checked)return;
+  try{localStorage.setItem(storageKey,JSON.stringify(state))}
+  catch{put("message","Browser konnte nicht speichern. Bitte als JSON exportieren.");el("remember").checked=false}
+}
+function forget(){
+  try{localStorage.removeItem(storageKey)}
+  catch{put("message","Gerätespeicher blockiert. Alte Daten ggf. in den Browsereinstellungen löschen.")}
+}
+try{
+ const old=localStorage.getItem(storageKey);
+ if(old){state=checked(JSON.parse(old));el("remember").checked=true}
+}catch{put("message","Kein gespeicherter Stand verfügbar. Ein JSON-Export funktioniert auch ohne Browserspeicher.")}
+el("remember").onchange=()=>{
+ if(el("remember").checked)save();
+ else forget();
+};
+function home(){
+  show("session",false);
+  for(const id of ["home","new","files","store"])show(id,true);
+  const items=schedule(state), due=items.filter(x=>x.due<=day()), weak=items.filter(x=>x.stand>=0&&x.stand<3);
+  const list=el("agenda"), material=el("material"), history=el("trail");
+  for(const root of [list,material,history])root.replaceChildren();
+  put("headline",state.karten.length+(state.karten.length===1?" Karte  /  ":" Karten  /  ")+due.length+" heute fällig");
+  const groups=new Map();
+  el("bytopic").replaceChildren();
+  for(const entry of items){
+    const topic=entry.card.thema;
+    if(!groups.has(topic))groups.set(topic,[]);
+    groups.get(topic).push(entry.stand);
+  }
+  if(state.verlauf.length)for(const [topic,values] of groups){
+    const seen=values.filter(x=>x>=0).length,strong=values.filter(x=>x===3).length;
+    const row=add(el("bytopic"),"div","");
+    add(row,"b",topic);
+    const meter=add(row,"meter","");meter.max=values.length;meter.value=strong;
+    meter.setAttribute("aria-label",topic+" selbständig");
+    add(row,"span",strong+" selbständig · "+(seen-strong)+" üben · "+(values.length-seen)+" neu");
+  }
+  put("weak",!state.verlauf.length?"Erste Runde":weak.length?weak.length+(weak.length===1?" Karte vertiefen":" Karten vertiefen"):"Keine offenen Lücken");
+  const weakest=[...new Set(weak.map(x=>x.card.thema))];
+  put("advice",weak.length?"Beginne mit "+weakest.slice(0,3).join(", ")+".":items.some(x=>x.stand<0)?"Übe zuerst die neuen Fälle und prüfe jede Begründung.":"Wiederhole zur nächsten Fälligkeit, dann mit einer neuen Variante.");
+  el("review").disabled=!due.length;el("focus").disabled=!weak.length;
+  const texts=new Set();
+  for(const x of items){
+    const c=x.card,row=add(list,"div","","entry");
+    add(row,"b",c.thema);add(row,"p",c.frage);
+    add(row,"small",(x.stand===-1?"Neu":labels[x.stand])+" · "+(x.due<=day()?"heute fällig":dateText(x.due)));
+    const ref=c.stelle+" — "+c.quelle;
+    if(!texts.has(ref)){add(material,"p",ref);texts.add(ref)}
+  }
+  const lookup=new Map(state.karten.map(c=>[c.id,c]));
+  for(const r of state.verlauf.slice(-100).reverse())add(history,"p",dateText(r.tag)+" · "+lookup.get(r.id).frage+" · "+labels[r.stand]);
+  if(state.verlauf.length>100)add(history,"p","Die letzten 100 Bewertungen sind hier sichtbar. Der Export enthält alle.");
+  if(!state.verlauf.length)add(history,"p","Noch keine Bewertungen.");
+}
+function clock(){
+  seconds=Math.floor((Date.now()-start)/1000);
+  put("clock",Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0"));
+}
+function begin(type){
+  let items=schedule(state);
+  if(type==="due")items=items.filter(x=>x.due<=day());
+  if(type==="weak")items=items.filter(x=>x.stand>=0&&x.stand<3);
+  queue=items.slice(0,+el("length").value).map(x=>({c:x.card,a:"",b:"",hint:false}));
+  if(!queue.length)return;
+  pos=0;reviewed=0;exam=el("mode").selectedIndex===1;
+  for(const id of ["home","new","files","store"])show(id,false);
+  show("session",true);start=Date.now();clock();timer=setInterval(clock,1000);ask();
+}
+function ask(review=false){
+  const r=queue[pos], c=r.c;
+  phase=review?"grade":"question";
+  put("stage",(review?"Auswertung":exam?"Prüfung":"Üben")+" · "+(pos+1)+" / "+queue.length);
+  put("q",c.frage);put("source",c.stelle+" — "+c.quelle);put("variant",c.nachfrage);
+  for(const [id,value] of [["notes",r.a],["second",r.b]]){el(id).value=value;el(id).readOnly=review}
+  show("extra",review);show("source",review);show("key",review);
+  show("hint",!exam&&!review);show("next",!review);put("next","Zur Nachfrage →");
+  if(review){
+    put("answer",c.loesung);put("ref",c.stelle);
+    el("grades").replaceChildren();
+    labels.forEach((label,i)=>{
+      const b=add(el("grades"),"button",label);
+      b.disabled=r.hint&&i>1;b.onclick=()=>grade(i);
+    });
+  }
+  el("q").focus();
+}
+el("hint").onclick=()=>{queue[pos].hint=true;show("source",true);show("hint",false)};
+el("next").onclick=()=>{
+  const r=queue[pos];
+  if(phase==="question"){
+    r.a=el("notes").value;el("notes").readOnly=true;phase="extra";show("extra",true);
+    put("next",!exam?"Auflösen":pos===queue.length-1?"Zur Auswertung →":"Nächste Frage →");el("second").focus();return;
+  }
+  r.b=el("second").value;
+  if(!exam)ask(true);
+  else if(++pos===queue.length){clearInterval(timer);pos=0;ask(true)}
+  else ask();
+};
+function grade(i){
+  if(phase!=="grade")return;
+  const r=queue[pos];
+  if(state.verlauf.length>=20000){put("message","Der Verlauf ist voll. Exportiere ihn und beginne eine neue Kartei.");finish();return}
+  state.verlauf.push({id:r.c.id,tag:day(),stand:i});
+  r.score=i;reviewed++;save();
+  if(++pos===queue.length)finish();
+  else ask(exam);
+}
+function finish(){
+  clearInterval(timer);phase="";
+  const result=reviewed+" von "+queue.length+" bewertet · "+queue.filter(r=>r.score===3).length+" selbständig. Dauer "+el("clock").textContent+".";
+  queue=[];el("notes").value=el("second").value="";home();
+  if(el("message").textContent)return;
+  put("message",result+" "+(el("remember").checked?"Gerätespeicher aktiv.":"Stand bei Bedarf als JSON exportieren."));
+  window.scrollTo(0,0);
+}
+el("quit").onclick=()=>{if(confirm("Runde beenden? Nur bewertete Karten bleiben im Plan."))finish()};
+for(const [id,type] of [["begin","all"],["review","due"],["focus","weak"]])el(id).onclick=()=>{put("message","");begin(type)};
+el("backup").onclick=()=>{
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
+ link.download="Spurkauz-Lernstand-"+day()+".json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+function change(next){
+ state=next;put("message","Kartei aktualisiert.");save();home();
+}
+el("load").onclick=()=>el("file").click();
+el("file").onchange=async()=>{
+ const file=el("file").files[0];if(!file)return;
+ try{
+  if(file.size>25000000)throw new Error("Datei ist zu groß.");
+  const pack=checked(JSON.parse(await file.text()));
+  if(!queue.length&&confirm(pack.karten.length+" Karten und "+pack.verlauf.length+" Einträge laden? Dies ersetzt die aktuelle Kartei."))change(pack);
+ }catch(e){put("message",e instanceof SyntaxError?"JSON konnte nicht gelesen werden.":e.message)}
+ el("file").value="";
+};
+el("clear").onclick=()=>{
+ if(!confirm("Alle eigenen Karten und Bewertungen auf diesem Gerät entfernen und die Demo laden?"))return;
+ el("remember").checked=false;forget();change(demo());el("form").reset();
+};
+const names=["Thema","Fundstelle","Quellenauszug","Frage","Nachfrage mit einer Änderung","Lösung zu beiden Fragen"];
+fields.forEach((k,i)=>{
+ const lab=add(el("fields"),"label",names[i]);
+ const input=add(lab,i<2?"input":"textarea","");input.name=k;input.required=true;input.maxLength=3000;
+});
+el("new").onclick=()=>el("edit").showModal();el("close").onclick=()=>el("edit").close();
+el("form").onsubmit=e=>{
+ e.preventDefault();const card=Object.fromEntries(new FormData(el("form")));card.id="k"+Date.now().toString(36);
+ const fresh=el("own").checked;
+ try{
+  const next=checked({version:1,karten:fresh?[card]:[...state.karten,card],verlauf:fresh?[]:state.verlauf});
+  if(fresh&&!confirm("Kartei inklusive Verlauf ersetzen?"))return;
+  el("edit").close();el("form").reset();change(next);
+ }catch(err){alert(err.message)}
+};
+home();
+
+</script></body></html>
