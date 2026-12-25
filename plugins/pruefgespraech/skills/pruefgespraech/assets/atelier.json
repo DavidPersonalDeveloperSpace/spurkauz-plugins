@@ -1,0 +1,56 @@
+[
+  {
+    "id": "atelier-1",
+    "thema": "Ausleihe",
+    "stelle": "§ 1 · Ausleihe",
+    "quelle": "Mitglieder dürfen bis zu vier Stunden fahren. Längere Fahrten brauchen vor Abfahrt die Zustimmung der Leitung. Bei einer offiziellen Ausstellung genügt stattdessen der Eintrag im Ausstellungsplan.",
+    "frage": "Sam ist Mitglied. Die Bremsen sind im Buch bestätigt. Im Plan steht die offizielle Ausstellung. Darf Sam ohne weitere Zustimmung fünf Stunden fahren?",
+    "nachfrage": "Was ändert sich bei einer privaten Ausstellung?",
+    "loesung": "Ja. Die Fahrt dauert länger als vier Stunden, der Planeintrag ersetzt aber die Zustimmung. Bei einer privaten Ausstellung greift diese Ausnahme nicht."
+  },
+  {
+    "id": "atelier-2",
+    "thema": "Rückgabe",
+    "stelle": "§ 3 · Rückgabe",
+    "quelle": "Bis 20 Uhr gehört der Schlüssel in die rote Box. Bei einem Defekt nimmt der Abenddienst ihn entgegen und vermerkt die Uhrzeit. Eine Nachricht allein genügt nicht.",
+    "frage": "Die Box klemmt. Lea schickt dem Abenddienst um 19:50 Uhr ein Foto und nimmt den Schlüssel mit. Genügt das?",
+    "nachfrage": "Der Abenddienst nimmt ihn ab, vergisst aber die Zeit. Was fehlt?",
+    "loesung": "Die Nachricht ersetzt die Übergabe nicht. Der Dienst muss den Schlüssel entgegennehmen und die Uhrzeit vermerken. Im zweiten Fall fehlt der Vermerk."
+  },
+  {
+    "id": "atelier-3",
+    "thema": "Abholung",
+    "stelle": "§ 2 · Abholung",
+    "quelle": "Vor der Fahrt muss das Mitglied den Bremsentest im Fahrtenbuch bestätigen. Das gilt auch bei Ausstellungen. Ohne Bestätigung bleibt das Rad im Hof.",
+    "frage": "Ivos Ausstellung steht im Plan. Er hat die Bremsen getestet. Das Buch ist leer. Kann er fahren?",
+    "nachfrage": "Und wenn die Fahrt nur zehn Minuten dauert?",
+    "loesung": "Erst nach Bestätigung im Fahrtenbuch. Weder ein Planeintrag noch eine kurze Fahrt ersetzen sie."
+  },
+  {
+    "id": "atelier-4",
+    "thema": "Ausleihe",
+    "stelle": "§ 1 · Ausleihe",
+    "quelle": "Mitglieder dürfen bis zu vier Stunden fahren. Längere Fahrten brauchen vor Abfahrt die Zustimmung der Leitung. Bei einer offiziellen Ausstellung genügt stattdessen der Eintrag im Ausstellungsplan.",
+    "frage": "Ein Mitglied will nach bestätigtem Test für genau vier Stunden zum Markt. Muss die Leitung zustimmen?",
+    "nachfrage": "Was ändert sich bei vier Stunden und einer Minute?",
+    "loesung": "Genau vier Stunden sind noch erlaubt. Für die zusätzliche Minute ist die vorherige Zustimmung erforderlich. Der Markt ist keine offizielle Ausstellung."
+  },
+  {
+    "id": "atelier-5",
+    "thema": "Quellenkritik",
+    "stelle": "§ 3 · Rückgabe",
+    "quelle": "Bis 20 Uhr gehört der Schlüssel in die rote Box. Bei einem Defekt nimmt der Abenddienst ihn entgegen und vermerkt die Uhrzeit. Eine Nachricht allein genügt nicht.",
+    "frage": "Wie hoch ist laut Hausregel die Gebühr für eine Stunde Verspätung?",
+    "nachfrage": "Darfst du daraus schließen, dass die Rückgabe kostenlos ist?",
+    "loesung": "Das Reglement nennt keinen Betrag. Ob eine Gebühr existiert, bleibt offen. Null Euro wären ebenfalls eine unbelegte Angabe."
+  },
+  {
+    "id": "atelier-6",
+    "thema": "Rückgabe",
+    "stelle": "§ 3 · Rückgabe",
+    "quelle": "Bis 20 Uhr gehört der Schlüssel in die rote Box. Bei einem Defekt nimmt der Abenddienst ihn entgegen und vermerkt die Uhrzeit. Eine Nachricht allein genügt nicht.",
+    "frage": "Die Box funktioniert. Noa gibt den Schlüssel um 19:45 Uhr dennoch beim Dienst ab. Ist die vorgesehene Regel erfüllt?",
+    "nachfrage": "Welche Tatsache müsste sich ändern, damit die Übergabe mit Zeitvermerk passt?",
+    "loesung": "Die Ausnahme setzt einen Defekt voraus. Bei funktionierender Box ist die vorgesehene Rückgabe dort. Mit Defekt ist Übergabe samt Zeitvermerk vorgesehen."
+  }
+]
