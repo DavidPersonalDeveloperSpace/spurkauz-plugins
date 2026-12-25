@@ -1,0 +1,7 @@
+interface:
+  display_name: "Spurkauz · Schnittkontrolle"
+  short_description: "Prüfe Exportordner, Ton, Untertitel und identische MP4s."
+  default_prompt: "Prüfe mit $schnittkontrolle die fertigen Kurzvideos und ihre Untertitel in diesem Ordner."
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#264F95"
