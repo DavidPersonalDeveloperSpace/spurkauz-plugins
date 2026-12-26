@@ -52,6 +52,25 @@ test("Die Einzeldatei erlaubt genau das integrierte Skript und Stylesheet", () =
   assert.ok(policy.includes("connect-src 'none'"));
   assert.ok(policy.includes("form-action 'none'"));
 });
+test("Der SRT-Direktlink zeigt die Dateiauswahl vor dem leeren Textfeld", () => {
+  const html = read("docs/start.html");
+  assert.equal(html.match(/id="srt"/g).length, 1);
+  assert.match(html, /<summary id="srt">[\s\S]*?<input id="localSrt"[\s\S]*?<label for="srtText">[\s\S]*?<textarea [^>]*id="srtText"/);
+  const fields = new Map();
+  function field(id) {
+    if (!fields.has(id)) fields.set(id, {querySelectorAll: () => [], scrollIntoView() {}});
+    return fields.get(id);
+  }
+  field("srtText").value = field("srtText").defaultValue = sample;
+  field("length").value = "5000";
+  require("node:vm").runInNewContext(html.split("<script>")[1].split("</script>")[0], {
+    document: {getElementById:field, querySelectorAll:()=>[]},
+    window: {addEventListener() {}}, location: {hash:"#srt"}
+  });
+  assert.equal(field("own").open, true);
+  assert.equal(field("srtText").value, "");
+  assert.equal(field("length").value, "");
+});
 test("Eine lokale SRT ersetzt die Demo, ungültige Dateien lassen die Eingabe bestehen", async () => {
   const html = read("docs/start.html");
   const elements = new Map();
@@ -61,7 +80,7 @@ test("Eine lokale SRT ersetzt die Demo, ungültige Dateien lassen die Eingabe be
     });
     return elements.get(id);
   }
-  const picker = field("localSrt"), input = field("srt"), duration = field("length");
+  const picker = field("localSrt"), input = field("srtText"), duration = field("length");
   input.defaultValue = input.value = sample;
   duration.value = "5000";
   require("node:vm").runInNewContext(html.split("<script>")[1].split("</script>")[0], {

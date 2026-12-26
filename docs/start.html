@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Prüfe eine Untertitelzeile, löse die erste Spur eines Seilbahnkrimis oder versuche eine mündliche Prüfung. Drei kostenlose Proben von Spurkauz.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L/GllQWcxaijdR5PLzdKOtzF7u4fdB4boXXN0SzwHaw='; style-src 'sha256-j6Y255K/LZnWAWEr5hygMUJpBgPny7+1WHYM5aeuYbY='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Blv52JvnAI/JOqGC2KUpOX5b2jO4AotiR4HW05hBkZk='; style-src 'sha256-j6Y255K/LZnWAWEr5hygMUJpBgPny7+1WHYM5aeuYbY='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="theme-color" content="#faf8f1">
 <title>Spurkauz · Drei kurze Proben</title>
 <link rel="icon" href="assets/kauz.svg">
@@ -117,12 +117,12 @@ footer{justify-content:space-between;gap:14px;padding:24px 0;font-size:14px;colo
 </figure>
 </div>
 <div class="foot"><p class="hint">Von 97 Untertitelblöcken aus sieben eigenen Videos lagen 29 über unserem Tempoziel. Daran änderte auch ein Zeilenumbruch nichts.</p><div class="tools"><button id="more" class="action">Eigene SRT testen ↓</button><a class="action continue" href="#install">In Codex nutzen ↓</a></div></div>
-<details id="own"><summary>Eigene Untertitel prüfen</summary>
-<p>Prüfe Zeitangaben, Zeilenlänge und Lesetempo direkt im Browser. Deine Untertitel bleiben auf deinem Gerät.</p>
+<details id="own"><summary id="srt">Eigene Untertitel prüfen</summary>
+<p>Spurkauz prüft Zeitangaben, Zeilenlänge und Lesetempo direkt im Browser. Deine Untertitel bleiben auf deinem Gerät.</p>
 <label for="localSrt">SRT-Datei öffnen und prüfen</label>
 <input id="localSrt" class="load" type="file" accept=".srt" aria-describedby="fileNote">
 <p class="note" id="fileNote">UTF-8, bis 100.000 Zeichen. Eine Datei ersetzt den Text unten. Dein Original bleibt unverändert.</p>
-<label for="srt">Oder SRT-Text einfügen</label><textarea rows="5" spellcheck="false" id="srt" autocomplete="off" placeholder="Hier den Text samt Nummern und Zeitangaben einfügen.">1
+<label for="srtText">Oder SRT-Text einfügen</label><textarea rows="5" spellcheck="false" id="srtText" autocomplete="off" placeholder="Hier den Text samt Nummern und Zeitangaben einfügen.">1
 00:00:00,000 --> 00:00:01,400
 Die Uhr geht vor.
 
@@ -271,8 +271,8 @@ function preview(){
  $('again').hidden=stage===0;
  $('split').textContent=['Zeile teilen ↵','0,6 Sekunden länger zeigen','Eigene SRT testen ↓'][stage];
 }
-const sample=$('srt').defaultValue;
-const text=$('srt'), duration=$('length'), picker=$('localSrt');
+const text=$('srtText'), duration=$('length'), picker=$('localSrt');
+const sample=text.defaultValue;
 let own=null, loading=0, demoLength=true;
 function resetResult(){
  loading++;
