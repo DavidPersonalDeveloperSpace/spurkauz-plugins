@@ -86,6 +86,17 @@ class Video(unittest.TestCase):
         s = "\ufeff1\r\n00:00:00,000 --> 00:00:01,000\r\nÖl\r\n\r\n2\r\n00:00:01,000 --> 00:00:02,000\r\nEnde"
         self.assertEqual(pruefen.subtitles(s, 2000), (2, []))
 
+    def test_subtitles_require_text_after_formatting(self):
+        header = "1\n00:00:00,000 --> 00:00:01,000\n"
+        for limits in (None, (17, 36)):
+            for body in ("", "<i></i>", "<B> </B>", '<font color="red"><u> </u></font>'):
+                with self.subTest(body=body, limits=limits):
+                    self.assertEqual(pruefen.subtitles(header + body, 1000, limits),
+                                     (1, ["Block 1 – Text fehlt."]))
+            for body in ("<i>Hallo</i>", "2 < 3", "<b></b>\nHallo"):
+                with self.subTest(body=body, limits=limits):
+                    self.assertEqual(pruefen.subtitles(header + body, 1000, limits), (1, []))
+
     def test_malformed(self):
         for s in ["", "1\n00:00:00,000 --> 00:00:01,000", "1\n00:61:00,000 --> 00:62:00,000\nText",
                   "1\n00:00:01,000 --> 00:00:01,000\nX",

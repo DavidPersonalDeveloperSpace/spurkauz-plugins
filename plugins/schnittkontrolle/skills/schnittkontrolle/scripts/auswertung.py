@@ -42,8 +42,12 @@ def scan(folder, recursive):
                why, [str(f.relative_to(folder)) for f in video + sub])
 
 
+def visible_text(line):
+    return re.sub(r"</?(?:i|b|u|font)(?:\s+[^>]*)?>", "", line, flags=re.I).strip()
+
+
 def readability(lines, duration, cps, length):
-    clean = [re.sub(r"</?(?:i|b|u|font)(?:\s+[^>]*)?>", "", x, flags=re.I).strip() for x in lines]
+    clean = [visible_text(x) for x in lines]
     clean = [unicodedata.normalize("NFC", line) for line in clean if line]
     if not clean:
         return []

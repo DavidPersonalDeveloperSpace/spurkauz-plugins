@@ -15,6 +15,82 @@ test("Aneinandergrenzende Untertitel und ein Ende exakt an der Grenze passen", (
   const clean = sample.replace("01,200", "01,400").replace("05,600","05,000");
   assert.deepEqual(checkTimes("\ufeff"+clean.replace(/\n/g,"\r\n"),5000), []);
 });
+test("Formatierung allein ist in beiden Browserdemos kein Untertitel", () => {
+  assert.ok(read("docs/start.html").includes(checkTimes.toString()));
+  const header = "1\n00:00:00,000 --> 00:00:01,000\n";
+  for (const enabled of [false, true]) {
+    for (const body of ["", "<i></i>", "<B> </B>", '<font color="red"><u> </u></font>']) {
+      assert.deepEqual(checkTimes(header + body, 1000, enabled), ["Block 1 – Text fehlt."]);
+    }
+    for (const body of ["<i>Hallo</i>", "2 < 3", "<b></b>\nHallo"]) {
+      assert.deepEqual(checkTimes(header + body, 1000, enabled), []);
+    }
+  }
+});
+test("Ohne Clipdauer bleiben Überlappungen und Lesetempo prüfbar", () => {
+  const findings = checkTimes(sample, null, true);
+  assert.equal(findings.length, 1);
+  assert.match(findings[0], /200 ms/);
+  const late = "1\n00:00:12,000 --> 00:00:13,000\n";
+  assert.deepEqual(checkTimes(late + "Ende", null, true), []);
+  assert.match(checkTimes(late + "x".repeat(18), null, true)[0], /Zeichen\/s/);
+  assert.match(checkTimes(late + "Ende", 12000, true)[0], /1000 ms/);
+  assert.match(checkTimes(late + "x".repeat(100000), null, true)[0], /100.000/);
+  for (const limit of [0, -1, 0.1, NaN, undefined]) {
+    assert.match(checkTimes(sample, limit)[0], /positive/);
+  }
+});
+test("Die Einzeldatei erlaubt genau das integrierte Skript und Stylesheet", () => {
+  const html = read("docs/start.html");
+  const policy = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+  for (const tag of ["script", "style"]) {
+    const body = html.split("<" + tag + ">")[1].split("</" + tag + ">")[0];
+    const hash = require("node:crypto").createHash("sha256").update(body).digest("base64");
+    assert.ok(policy.split("; ").includes(tag + "-src 'sha256-" + hash + "'"));
+    if (tag === "script") new (require("node:vm").Script)(body);
+  }
+  assert.ok(policy.includes("connect-src 'none'"));
+  assert.ok(policy.includes("form-action 'none'"));
+});
+test("Eine lokale SRT ersetzt die Demo, ungültige Dateien lassen die Eingabe bestehen", async () => {
+  const html = read("docs/start.html");
+  const elements = new Map();
+  function field(id) {
+    if (!elements.has(id)) elements.set(id, {
+      value: "", validity: {}, scrollIntoView() {}, querySelectorAll: () => []
+    });
+    return elements.get(id);
+  }
+  const picker = field("localSrt"), input = field("srt"), duration = field("length");
+  input.defaultValue = input.value = sample;
+  duration.value = "5000";
+  require("node:vm").runInNewContext(html.split("<script>")[1].split("</script>")[0], {
+    document: {getElementById:field, querySelectorAll:()=>[]},
+    window: {addEventListener() {}, scrollTo() {}}, location: {hash:"#schnittkontrolle"}, TextDecoder
+  });
+  async function load(name, data) {
+    const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
+    picker.files = [{name, size:bytes.length, arrayBuffer:async()=>bytes.buffer}];
+    await picker.onchange();
+    return field("found").textContent;
+  }
+  const file = "1\n00:00:12,000 --> 00:00:13,000\n<i></i>";
+  assert.match(await load("Film.SRT", file), /Block 1 – Text fehlt\.\nKein Vergleich/);
+  assert.equal(duration.value, "");
+  assert.equal(input.value, file);
+  assert.equal(field("afterCheck").hidden, false);
+  assert.match(await load("Film.txt", file), /Endung/);
+  assert.match(await load("Film.srt", new Uint8Array([255])), /UTF-8/);
+  assert.match(await load("Film.srt", "x".repeat(100001)), /zu groß/);
+  assert.equal(field("afterCheck").hidden, true);
+  assert.equal(input.value, file);
+  assert.match(await load("Film.srt", file.replace("<i></i>", "<i>Hallo</i>")), /Keine Auffälligkeit/);
+  const reading = load("Film.srt", file);
+  input.value = "Bearbeitung";
+  input.oninput();
+  await reading;
+  assert.equal(input.value, "Bearbeitung");
+});
 test("Unvollständige Texte und unzulässige Zeitangaben melden", () => {
   for (const bad of ["","1\n00:00:00,000 --> 00:00:01,000","1\n00:00:60,000 --> 00:00:71,000\nText",
     "1\n00:00:01,000 --> 00:00:00,000\nText",sample.replace("\n\n","\n")]){

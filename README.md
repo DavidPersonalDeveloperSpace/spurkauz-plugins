@@ -2,7 +2,11 @@
 
 # Spurkauz für Codex
 
-Drei kleine Werkzeuge für Leute, die es genau wissen wollen. Jedes Plugin lässt sich einzeln installieren. Die Demos funktionieren offline. Die Anleitungen und Beispiele sind auf Deutsch.
+Prüfe Untertitel vor dem Export, teste die Lösung eines Krimis oder übe für eine mündliche Prüfung. Alle drei Werkzeuge lassen sich im Browser ausprobieren und einzeln in Codex installieren.
+
+**[Eigene SRT-Datei prüfen](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html#srt)** · Datei auswählen oder Text einfügen. Der Browser meldet Überschneidungen, fehlenden Text und Stellen mit hohem Lesetempo. Die Datei bleibt auf deinem Gerät.
+
+[English guide](README.en.md) · [Aktuelle Downloads](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/releases/latest) · [Fehler melden](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/issues/new?template=fehler.md)
 
 **Direkt im Browser ausprobieren** · Ohne Installation und ohne Codex
 
@@ -16,7 +20,18 @@ Drei kleine Werkzeuge für Leute, die es genau wissen wollen. Jedes Plugin läss
 | [Schnittkontrolle](plugins/schnittkontrolle/README.md) | Passen Ton, Untertitel und Seitenverhältnis im Exportordner? | Zwei Fehler in einem Fünf-Sekunden-Clip finden. |
 | [Prüfgespräch](plugins/pruefgespraech/README.md) | Welche Antwort gelingt schon selbständig und was musst du wiederholen? | Eine Ausnahme in den Ausleihregeln eines Ateliers erklären. |
 
-## Ein Plugin installieren
+## Direkt von GitHub installieren
+
+Für Schnittkontrolle in einer kompatiblen Codex-CLI den Katalog einmal hinzufügen und das Plugin installieren.
+
+```sh
+codex plugin marketplace add DavidPersonalDeveloperSpace/spurkauz-plugins
+codex plugin add schnittkontrolle@spurkauz
+```
+
+In einem neuen Chat ausprobieren mit „Prüfe mit $schnittkontrolle die Beispieluntertitel und erkläre mir beide Zeitfehler.“ Für Fallprobe oder Prüfgespräch den Installationsbefehl unten auswählen.
+
+## Alternativ aus dem entpackten Projekt installieren
 
 Im entpackten Hauptverzeichnis, direkt neben dieser README, fügt der folgende Befehl den lokalen Katalog zu Codex hinzu. Behalte den Ordner anschließend an diesem Ort.
 
@@ -44,6 +59,12 @@ In einem neuen Chat kannst du zum Beispiel schreiben „Starte mit $pruefgesprae
 ## Was lokal bleibt
 
 Die Demos und Python-Skripte laden deine Eingaben nicht hoch. Du kannst im Lernraum bewusst einen lokalen Lernstand speichern oder als JSON mit Quellenauszügen exportieren. Die Plugins benötigen keine eigenen API-Schlüssel. Wenn du Codex oder einen anderen KI-Dienst mit Dateien oder Texten arbeiten lässt, gelten dessen Datenverarbeitung und Kontoeinstellungen. Für sensible Dateien empfiehlt sich der direkte lokale Aufruf der Skripte.
+
+## Aus der Praxis
+
+Welche Stelle hast du nach der Prüfung anders geschnitten? Was hat bei deiner eigenen Aufgabe gefehlt? [Rückmeldung auf GitHub geben](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/issues/new?template=rueckmeldung.md). Die Antworten sind öffentlich. Bitte keine Originaldateien, persönlichen Daten oder unveröffentlichten Inhalte teilen.
+
+**Haupt-Maintainer** [@davidamon09-ui](https://github.com/davidamon09-ui) betreut die drei Plugins, prüft Fehlermeldungen und veröffentlicht neue Versionen. [Mitwirken](CONTRIBUTING.md) · [Tests auf GitHub](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/actions/workflows/checks.yml)
 
 ## Entwicklung
 
