@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prüfe eine Untertitelzeile, löse die erste Spur eines Seilbahnkrimis oder versuche eine mündliche Prüfung. Drei kostenlose Proben von Spurkauz.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-odHw9w8C0W21shV2MuKYtesYnDpNPvvgSdTs1LwU+no='; style-src 'sha256-lHG9l6a7d4+iBg4yzAavat7yAkNaEoUfZRZ8J9Ctlvk='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="theme-color" content="#faf8f1">
+<title>Spurkauz · Drei kurze Proben</title>
+<link rel="icon" href="assets/kauz.svg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142438;--paper:#faf8f1;--gold:#ffbc43;--fog:#465467;--line:#c6c9c4;--blue:#264f95;--mint:#a7e4d2;--peach:#ffc1a3}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+html{scroll-padding-top:12px}
+h1,h2,p,figure,pre{margin:0}a,button,input,textarea,summary{font:inherit;color:inherit}a{text-decoration-thickness:1px;text-underline-offset:4px}button,summary{cursor:pointer}button{border:none;background:none;padding:0}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #3475cd;outline-offset:4px}
+.wrap{width:min(1150px,91.7%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px;border-bottom:1px solid var(--line)}
+.brand,.links,.links a,.gh,.primary,.option,.action,footer,footer div,.tools{display:flex;align-items:center}
+.brand{font-size:30px;font-weight:780;letter-spacing:-1.6px;gap:8px;text-decoration:none}
+.brand svg{height:45px;width:45px}
+.links{gap:28px}.links a,.gh{font-size:15px;min-height:42px;font-weight:620;text-decoration:none}
+.links a{border-bottom:3px solid transparent;padding:8px 0 5px}
+.links a[aria-current]{border-bottom-color:var(--ink)}
+.links a::before{content:"";width:10px;height:10px;background:#90b3f0;border-radius:50%;margin-right:8px}
+.links a:nth-child(2)::before{background:#52ac95}.links a:nth-child(3)::before{background:#ed916a}
+.gh{gap:7px}.gh span{font-size:20px}
+.hero{padding:58px 0 46px;display:grid;grid-template-columns:0.91fr 1.09fr;align-items:center;gap:6%}
+.hero>*{min-width:0}
+.eyebrow,.marker,.readout,.codebox b{font:700 12px/1.4 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:1.55px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--blue)}.eyebrow::before{content:"";background:currentColor;height:2px;width:28px}
+h1{font-size:clamp(54px,6.45vw,88px);line-height:.98;font-weight:760;letter-spacing:-.049em;margin:19px 0 22px}
+em{display:block;font:italic 1.03em/.997 Georgia,serif;letter-spacing:-.05em}
+.lead{font-size:clamp(18px,1.52vw,21px);line-height:1.42;max-width:37ch;color:#37485a;text-wrap:pretty}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.primary,.option{padding:14px 21px;min-height:52px;gap:16px;font-weight:700;font-size:17px;text-decoration:none;justify-content:center;line-height:1.25;border-radius:9px}
+.primary{background:var(--gold);color:var(--ink)}.option{flex:1;background:#fffef9;border:1.5px solid var(--ink);min-width:76px;padding:13px 10px}
+.primary:hover,.option:hover,.option[aria-pressed=true]{background:var(--ink);color:white}.primary b{font-size:21px;font-weight:500;line-height:.9}
+.reset{padding:12px 3px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.result{font-size:16px;min-height:3em;margin-top:17px;line-height:1.42;color:var(--fog);max-width:46ch}
+.result.good{color:#155a4a;font-weight:600}
+.scene{border:2px solid var(--ink);border-radius:19px;overflow:hidden;background:var(--ink);box-shadow:0 6px 0 var(--ink);position:relative}
+.scene svg{display:block;width:100%;height:auto}.movie{position:relative;overflow:hidden;background:#aec8fa}
+.movie svg{display:block;width:100%;height:auto}
+.movie .corner,.movie .stamp{position:absolute;background:var(--ink);color:var(--paper);font:600 12px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.7px;padding:5px 10px;border-radius:5px;left:15px;top:15px}
+.movie .stamp{right:15px;left:auto}
+.caption-zone{background:var(--ink);display:flex;align-items:center;justify-content:center;height:4.7em;font-weight:650;font-size:clamp(14px,1.44vw,19px);color:white;text-align:center;padding:0 6px;line-height:1.35;white-space:pre;letter-spacing:-.3px}
+.scale{background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 1px),#728191 calc(5% - 1px) 5%) left top/100% 7px no-repeat;border-top:1px solid #728191;margin:0 5% 13px;padding:12px 0 1px}
+.scale span{display:block;border-radius:3px;background:var(--gold);width:76.92%;height:13px;border-left:3px solid white;border-right:3px solid white}
+.scale span.ext{width:100%;background:var(--mint)}
+.readout{background:#fffef9;display:grid;grid-template-columns:1fr 1fr;letter-spacing:1px}
+.readout>div{padding:18px 22px}.readout div+div{border-left:1px solid var(--line)}
+.readout strong{display:block;letter-spacing:-.55px;font:700 20px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-transform:none;color:#a1371e;margin-top:5px}
+.readout strong.ok{color:#14624f}
+.notes{background:#fffef9;color:var(--ink);padding:24px 25px;line-height:1.45;font-size:17px}
+.notes b{font-weight:770}.notes .marker{display:block;margin-bottom:6px;color:#425569}
+#demo-fallprobe .eyebrow{color:#166251}#demo-pruefgespraech .eyebrow{color:#92350e}
+.foot{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:18px 0 23px;border-top:1px solid var(--line);font-size:15px}
+.foot .hint{color:var(--fog);max-width:64ch}.tools{gap:24px;justify-content:flex-end;flex-wrap:wrap}
+.action{gap:10px;font-weight:680;min-height:44px;text-decoration:underline;text-underline-offset:5px;text-align:left}
+.action:hover,.links a:hover,.reset:hover,footer a:hover,.gh:hover{color:var(--blue)}
+details{border-top:1px solid var(--line);padding:20px 0 28px}summary{font-weight:700;font-size:19px}details[open] summary{margin-bottom:12px}details label{display:block;margin:16px 0 5px;font-weight:600}
+textarea,input{border-radius:6px;border:1px solid #778290;padding:11px 14px;background:white}
+textarea{width:100%;font-size:15px;font-family:ui-monospace,Menlo,monospace;resize:vertical}
+input{max-width:200px}#found{white-space:pre-wrap;margin:12px 0 0;font-weight:560}
+#install{background:#142438;color:#fffdf6;padding:46px 0 48px}
+.inner{display:grid;grid-template-columns:.79fr 1.21fr;gap:6%;align-items:start}
+#install .marker{color:var(--gold)}
+h2{font-size:clamp(32px,3.8vw,49px);line-height:1.09;margin:12px 0 16px;letter-spacing:-.053em}
+#install p:not(.marker){color:#e2e8ef}
+#install .light{font-size:15px!important;color:#c4cfdf!important;margin-top:14px}
+.codebox{min-width:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.row b{letter-spacing:1px}.slug{display:block;margin-top:8px}.slug code{font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;display:block}.cmdhint{margin:-6px 0 18px!important}#slugStatus:empty{display:none}
+.copy{display:inline-flex;font-size:14px;color:var(--mint);padding:6px 0;text-decoration:underline;text-underline-offset:4px}.copy:hover{color:white}
+pre,.ask{font:14px/1.65 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;white-space:pre-wrap;background:#223750;color:white;letter-spacing:-.18px;border:1px solid #455b73;padding:14px 15px;border-radius:8px;margin:0 0 16px}
+.ask{font:16px/1.44 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0;color:white}
+footer{justify-content:space-between;gap:14px;padding:24px 0;font-size:14px;color:var(--fog)}footer div{gap:20px;flex-wrap:wrap}footer b{font-size:18px;color:var(--ink);letter-spacing:-.5px}
+[hidden]{display:none!important}
+@media(max-width:980px){
+ .hero{padding:42px 0;gap:4%}.caption-zone{font-size:1.7vw}.readout>div{padding:15px 13px}.readout strong{font-size:17px}.foot{display:block}.tools{justify-content:flex-start;gap:18px;margin-top:10px}.links{gap:20px}
+}
+@media(max-width:780px){
+ header{flex-wrap:wrap;min-height:auto;gap:4px 12px;padding:10px 0 0}.brand{font-size:25px}.brand svg{width:37px;height:37px}.links{order:3;gap:16px;width:100%;justify-content:space-between}.links a{font-size:15px}.hero{grid-template-columns:1fr;gap:18px;position:relative;padding:26px 0 22px}.hero .copydeck{display:contents}.hero h1{margin:-7px 0 -6px;font-size:clamp(44px,9vw,65px);line-height:1.04}.hero h1 em{display:inline;white-space:nowrap} .lead{max-width:50ch;font-size:17px}.hero .scene{grid-row:4}.actions,.result{margin:0}.result{min-height:0;font-size:15px;margin-top:-5px}.actions{gap:10px;margin-top:8px}.primary{padding:14px 18px;font-size:16px}.caption-zone{font-size:min(3.62vw,20px);height:4em}.inner{display:block}.codebox{margin-top:22px}
+ .movie svg,.scene>svg{height:clamp(135px,39vw,225px);width:100%;object-fit:cover}.movie{background:#a7e4d2}.scene>svg{background:var(--peach)}.readout>div{padding:12px}.readout{font-size:10px}.readout strong{font-size:16px}.notes{font-size:16px;padding:15px 16px}.foot{padding:18px 0}.tools{gap:4px 18px}#install{padding:30px 0}.marker,.eyebrow{font-size:11px}
+ footer{align-items:flex-start;flex-direction:column}.row b{font-size:11px;letter-spacing:.8px}.option{min-width:62px;padding:12px 6px;font-size:16px}.hero .result:empty{display:none}
+}
+@media(max-width:480px){.hero .lead{font-size:16px}.links{gap:6px}.links a{font-size:13px;letter-spacing:-.3px}.links a::before{display:none}.gh{font-size:14px}.movie .corner,.movie .stamp{font-size:10px;left:10px;top:9px}.movie .stamp{left:auto;right:10px}.hero h1 em{white-space:normal;display:block}.option{min-height:46px}.hero .actions .primary{flex-grow:1}.row{flex-wrap:wrap}.inner{width:90%}.notes{font-size:15px}}
+@media(max-width:355px){.links a{font-size:12px}.hero h1{font-size:39px}.readout strong{font-size:14px}.row b{font-size:10px}.row{gap:2px}.gh span{display:none}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="index.html"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>Spurkauz</title><path fill="#142438" d="M7 10Q25 12 50 24Q74 12 93 10L88 34Q94 47 89 62Q83 81 50 94Q17 81 11 62Q6 48 12 34Z"/><path fill="#FFFCF3" d="M15 25Q40 26 50 40Q60 26 85 25L81 35A19 19 0 1 1 50 55A19 19 0 1 1 19 35Z"/><g fill="#142438"><circle cx="33" cy="47" r="11"/><circle cx="67" cy="47" r="11"/></g><g fill="#FFFCF3"><circle cx="36" cy="43" r="3.2"/><circle cx="70" cy="43" r="3.2"/></g><path fill="#FFBC43" d="m41 64 9-7 9 7-9 13Z"/></svg>Spurkauz</a>
+<nav class="links" aria-label="Die drei Proben"><a href="#schnittkontrolle">Schnittkontrolle</a><a href="#fallprobe">Fallprobe</a><a href="#pruefgespraech">Prüfgespräch</a></nav>
+<a class="gh" href="https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins">GitHub <span aria-hidden="true">↗</span></a></header>
+<main>
+<section class="wrap" id="demo-schnittkontrolle">
+<div class="hero">
+<div class="copydeck">
+<p class="eyebrow">01 &nbsp; / &nbsp; Untertitel prüfen</p>
+<h1>Reichen <em>zwei Zeilen?</em></h1>
+<p class="lead">Du hast zwei Sekunden für einen Satz mit 43 Zeichen. Was ändert sich, wenn du ihn auf zwei Zeilen verteilst?</p>
+<div class="actions"><button id="split" class="primary">Zeile teilen <b aria-hidden="true">↵</b></button><button type="button" class="reset" id="again" hidden>Zurücksetzen</button></div>
+<p class="result" role="status" id="message">Für diese Probe gelten höchstens 36 Zeichen pro Zeile und 17 Zeichen pro Sekunde.</p>
+</div>
+<figure class="scene" aria-label="Untertitelprobe mit Lesetempo">
+<div class="movie"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="500" height="250" viewBox="0 0 500 250" role="img"><title>Fallprobe</title><rect x="0" y="0" width="500" height="250" rx="0" fill="#A7E4D2"/><circle cx="377" cy="98" r="63" fill="#FFFCF3"/><path fill="#53AA97" d="M0 192 108 78l51 57 37-29 86 82 110-77 108 73v96H0Z"/><path fill="#FFFCF3" d="M74 114l34-36 32 36-32-14-13 18 2-11Z"/><path fill="#226A66" d="M0 150l100 56 33-15 115 56 66-26 60-47 41 13 85-65v150H0Z"/><g stroke="#142438" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-12 -4Q211 58 512 88M-12 5Q211 67 512 97M240 54l12 29-8 12v15" /></g><path fill="#142438" d="M223 47l39 7-2 12-39-7z"/><g stroke="#142438" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M194 113L208 99h72l14 14 8 54-11 30h-94l-11-30Z" fill="#FFBC43"/><path d="M193 158l5-40h92l5 40Z" fill="#FFFCF3"/><path d="M223 118v40m42-40v40M188 168h112"/></g><path fill="#142438" d="M200 177h89l-4 9h-81zm7 20h74v7h-74z"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(0 159) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(26 171) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(52 183) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(78 195) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(104 207) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(130 219) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(326 207) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(357 197) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(388 187) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(419 177) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(450 167) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(481 157) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(512 147) scale(1.7 2.5)"/></svg><span class="corner">FALKENGRAT</span><span class="stamp" id="time">2,0 s</span></div>
+<div class="caption-zone" id="line">Die Uhr am Bahnsteig geht drei Minuten vor.</div>
+<div class="scale" aria-hidden="true"><span id="bar"></span></div>
+<figcaption class="readout"><div>Längste Zeile<strong id="size">43 Zeichen</strong></div><div>Lesetempo<strong id="speed">21,5 Zeichen/s</strong></div></figcaption>
+</figure>
+</div>
+<div class="foot"><p class="hint">Von 97 Untertitelblöcken aus sieben eigenen Videos lagen 29 über unserem Tempoziel. Daran änderte auch ein Zeilenumbruch nichts.</p><div class="tools"><button id="more" class="action">Eigene SRT testen ↓</button><a class="action continue" href="#install">In Codex nutzen ↓</a></div></div>
+<details id="own"><summary>Eigene Untertitel prüfen</summary>
+<p>Der Test läuft hier im Browser. Deine Eingaben werden weder hochgeladen noch gespeichert. Im Beispiel stecken zwei Zeitfehler.</p>
+<label for="length">Videolänge in Millisekunden</label><input id="length" type="number" step="1" min="1" value="5000" autocomplete="off">
+<label for="srt">SRT-Text</label><textarea rows="9" spellcheck="false" id="srt" maxlength="100000" autocomplete="off">1
+00:00:00,000 --> 00:00:01,400
+Die Uhr geht vor.
+
+2
+00:00:01,200 --> 00:00:03,000
+Um genau drei Minuten.
+
+3
+00:00:03,000 --> 00:00:05,600
+Wann fuhr die Gondel?</textarea>
+<div class="actions"><button class="primary" id="test">Jetzt prüfen</button><button class="reset" id="example">Beispiel laden</button></div>
+<p id="found" role="status"></p></details>
+</section>
+<section class="wrap" id="demo-fallprobe" hidden>
+<div class="hero">
+<div class="copydeck">
+<p class="eyebrow">02 &nbsp; / &nbsp; Elf Sekunden</p>
+<h1>Welche Fahrt <em>kommt infrage?</em></h1>
+<p class="lead">Das Original des Films steckt in einer von acht Gondeln. Auf dem letzten Foto steht der Koffer noch am Bahnsteig. Wann kann er frühestens abgefahren sein?</p>
+<div class="actions" id="choice"><button class="option">21:14</button><button class="option">21:15</button><button class="option">21:18</button></div>
+<p class="result" id="clue" role="status">Die Abfahrtszeiten im Frachtbuch stimmen.</p></div>
+<figure class="scene"><div class="movie"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="500" height="250" viewBox="0 0 500 250" role="img"><title>Fallprobe</title><rect x="0" y="0" width="500" height="250" rx="0" fill="#A7E4D2"/><circle cx="377" cy="98" r="63" fill="#FFFCF3"/><path fill="#53AA97" d="M0 192 108 78l51 57 37-29 86 82 110-77 108 73v96H0Z"/><path fill="#FFFCF3" d="M74 114l34-36 32 36-32-14-13 18 2-11Z"/><path fill="#226A66" d="M0 150l100 56 33-15 115 56 66-26 60-47 41 13 85-65v150H0Z"/><g stroke="#142438" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-12 -4Q211 58 512 88M-12 5Q211 67 512 97M240 54l12 29-8 12v15" /></g><path fill="#142438" d="M223 47l39 7-2 12-39-7z"/><g stroke="#142438" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M194 113L208 99h72l14 14 8 54-11 30h-94l-11-30Z" fill="#FFBC43"/><path d="M193 158l5-40h92l5 40Z" fill="#FFFCF3"/><path d="M223 118v40m42-40v40M188 168h112"/></g><path fill="#142438" d="M200 177h89l-4 9h-81zm7 20h74v7h-74z"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(0 159) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(26 171) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(52 183) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(78 195) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(104 207) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(130 219) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(326 207) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(357 197) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(388 187) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(419 177) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(450 167) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(481 157) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(512 147) scale(1.7 2.5)"/></svg><span class="corner">FOTO 01</span><span class="stamp">21:17</span></div>
+<figcaption class="notes"><b class="marker">Spur 1 von 4</b>Das Foto zeigt <b>21:17 Uhr</b> auf der Stationsuhr. Sie geht drei Minuten vor. Frühestens eine Minute nach dem Foto konnte der Koffer verladen werden.</figcaption></figure>
+</div>
+<div class="foot"><p class="hint">Die weiteren Hinweise findest du im Frachtbuch und in den Aussagen der Kamerafrau.</p><div class="tools"><a class="action" href="elf-sekunden.html">Ganzen Fall spielen →</a><a class="action continue" href="#install">Eigenen Fall bauen ↓</a></div></div>
+</section>
+<section class="wrap" id="demo-pruefgespraech" hidden>
+<div class="hero">
+<div class="copydeck">
+<p class="eyebrow">03 &nbsp; / &nbsp; Mündlich üben</p>
+<h1>Darf Sam <em>losfahren?</em></h1>
+<p class="lead" id="case">Mitglied Sam steht für eine offizielle Ausstellung im Plan. Die Fahrt soll fünf Stunden dauern. Der Bremsentest ist im Buch bestätigt. Die Leitung wurde nicht gefragt.</p>
+<div class="actions" id="answer"><button class="option" id="yes">Ja</button><button class="option" id="no">Nein</button><button id="vary" class="primary" hidden>Eine Sache ändern →</button></div>
+<p class="result" id="reason" role="status">Begründe deine Antwort laut, bevor du wählst.</p></div>
+<figure class="scene"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="500" height="250" viewBox="0 0 500 250" role="img"><title>Prüfgespräch</title><rect x="0" y="0" width="500" height="250" rx="0" fill="#FFC1A3"/><g transform="rotate(-9 229 144)"><g stroke="#142438" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect fill="#FFBC43" x="116" y="46" width="228" height="184" rx="8"/><rect fill="#FFFCF3" x="130" y="30" width="228" height="184" rx="8"/><path d="M157 65h133M157 89h163M157 113h119M157 156l12 11 20-26M206 156h85M157 184h107"/></g></g><g stroke="#142438" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#142438" d="M289 128c0-41 37-74 90-74s91 33 91 74c0 39-41 70-89 70h-14l-38 20 4-29c-27-13-44-35-44-61Z"/></g><text x="354" y="160" font-family="Georgia, sans-serif" font-weight="700" font-size="91" letter-spacing="-2" fill="#FFBC43">?</text><g stroke="#142438" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M54 102l-8-28M80 99l11-28M31 123 9 106"/></g></svg><figcaption class="notes"><b class="marker">Atelier Nord · erfundene Hausregel</b>Mitglieder dürfen das Lastenrad für vier Stunden leihen. Längere Fahrten brauchen die Zustimmung der Leitung. Bei einer offiziellen Ausstellung genügt stattdessen der Planeintrag. Der Bremsentest muss <b>vor jeder Fahrt im Buch bestätigt</b> sein.</figcaption></figure>
+</div>
+<div class="foot"><p class="hint">Im Lernraum kannst du weitere Fälle üben, Karten anlegen und unsichere Antworten wiederholen.</p><div class="tools"><a class="action" href="lernraum.html">Lernraum öffnen →</a><a class="action continue" href="#install">Mit Codex üben ↓</a></div></div>
+</section>
+<section id="install" tabindex="-1"><div class="wrap inner"><div>
+<p class="marker">Als Plugin für Codex</p>
+<h2 id="name">Schnittkontrolle</h2><p id="benefit"></p>
+<p class="light">Falls du „Add plugin marketplace“ in Codex siehst, wähle es aus und füge diese Quelle hinzu. Wähle dann das passende Plugin.</p>
+<div class="row slug"><code id="slug">DavidPersonalDeveloperSpace/spurkauz-plugins</code><button class="copy" data-copy="slug">Quelle kopieren</button></div><p id="slugStatus" role="status" class="light"></p><p id="req" class="light"></p>
+<p class="light"><a href="https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/releases/tag/v1.0.0">Offline-Pakete und Anleitung ↗</a></p></div>
+<div class="codebox"><div class="row"><b>01 &nbsp; Alternativ im Terminal</b><button class="copy" data-copy="commands">Befehle kopieren</button></div>
+<pre id="commands"></pre><p class="light cmdhint">Katalog schon hinzugefügt? Dann genügt die zweite Zeile. Nach der Installation einen neuen Chat öffnen.</p>
+<div class="row"><b>02 &nbsp; Im neuen Chat</b><button class="copy" data-copy="prompt">Text kopieren</button></div>
+<p class="ask" id="prompt"></p><p id="confirm" role="status" class="light"></p></div>
+</div></section>
+</main>
+<footer class="wrap"><b>Spurkauz</b><div><a href="index.html">Alle Demos</a><a href="https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/blob/v1.0.0/HINWEISE.md">Nutzung</a><a href="https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/issues">Feedback auf GitHub ↗</a></div></footer>
+<script>
+"use strict";
+"use strict";
+
+function checkTimes(text, limit, readability=false) {
+  if (!Number.isSafeInteger(limit) || limit < 1) return ["Bitte eine positive ganze Laufzeit angeben."];
+  const body = text.replace(/\r\n?/g, "\n").trim();
+  if (!body) return ["Der Untertiteltext fehlt."];
+  const problems = [];
+  const stamp = "(\\d{2,3}):([0-5]\\d):([0-5]\\d),(\\d{3})";
+  const pair = new RegExp("^" + stamp + "[ \\t]+-->[ \\t]+" + stamp + "$");
+  const time = (m, i) => (+m[i] * 3600 + +m[i+1] * 60 + +m[i+2]) * 1000 + +m[i+3];
+  let prev = 0;
+  body.split(/\n[ \t]*\n(?:[ \t]*\n)*/).forEach((part, i) => {
+    const lines = part.split("\n");
+    const start = "Block " + (i + 1) + " – ";
+    if (lines[0].trim() !== String(i + 1)) problems.push(start + "Nummerierung prüfen.");
+    const m = (lines[1] || "").trim().match(pair);
+    if (!m) { problems.push(start+"Zeitangabe fehlt oder ist ungültig."); return; }
+    const a = time(m,1), b = time(m,5);
+    if (!lines.slice(2).some(x => x.trim())) problems.push(start + "Text fehlt.");
+    if (lines.slice(2).some(x => x.includes("-->"))) problems.push(start + "Vor der nächsten Zeitangabe fehlt eventuell eine Leerzeile.");
+    if (a >= b) problems.push(start + "Ende liegt nicht nach dem Start.");
+    if (a < prev) problems.push(start + "Überschneidung oder falsche Reihenfolge (" + (prev-a) + " ms).");
+    if (b > limit) problems.push(start + "Endet " + (b-limit) + " ms nach dem Video.");
+    if(readability){
+      const visible=lines.slice(2).map(l=>l.replace(/<\/?(?:i|b|u|font)(?:\s+[^>]*)?>/gi,"").trim().normalize("NFC")).filter(Boolean);
+      if(visible.length>2) problems.push(start+visible.length+" Zeilen. Auf zwei Zeilen kürzen oder teilen.");
+      const max=Math.max(0,...visible.map(l=>[...l].length));
+      if(max>36) problems.push(start+"Längste Zeile hat "+max+" Zeichen. Ziel höchstens 36.");
+      const cps=[...visible.join(" ")].length*1000/(b-a);
+      if(b>a&&cps>17) problems.push(start+cps.toFixed(1).replace(".",",")+" Zeichen/s. Text kürzen oder länger zeigen (Ziel 17).");
+    }
+    prev = Math.max(prev,b);
+  });
+  return problems;
+}
+const $=id=>document.getElementById(id);
+const app={
+  schnittkontrolle:["Schnittkontrolle","Prüfe ganze Exportordner auf Untertitelfehler, fehlende Tonspuren und doppelte MP4-Dateien. Lass dir einen Bericht erstellen.","Für das Prüfsystem brauchst du Python ab 3.9. Für Videos kommt FFprobe dazu, für die Lautheit FFmpeg.","Prüfe mit $schnittkontrolle die mitgelieferte Demo. Zeige mir beide Zeitfehler, ihre Dauer und die passenden Korrekturen. Lass die Dateien unverändert."],
+  fallprobe:["Fallprobe","Erfinde einen eigenen Krimi für deinen Spieleabend. Das Plugin prüft, ob die Lösung eindeutig und jede Spur nötig ist.","Für die Logikprüfung und den HTML-Export brauchst du Python ab 3.9.","Baue mit $fallprobe einen Fall für vier Personen in einem verlassenen Kino. Prüfe jede Spur und die Eindeutigkeit. Gib uns nur das fertige HTML-Spiel, ohne die Lösung im Chat zu verraten."],
+  pruefgespraech:["Prüfgespräch","Übe mit eigenen Notizen. Lass dir eine Rückfrage stellen und wiederhole später genau die Punkte, bei denen du unsicher warst.","Nutze für den ersten Versuch die fiktiven Hausregeln. Übernimm nur geeignete Texte in einen KI-Chat und überprüfe Antworten an der Quelle.","Nutze $pruefgespraech für drei mündliche Fragen zu Fällen aus Atelier Nord. Frag einzeln und warte auf meine Antwort. Ändere bei der Rückfrage nur ein Detail. Nenne zum Schluss die Fundstellen und meine nächste Übung."]
+};
+let current='';
+function setTab(){
+ const val=location.hash.slice(1);
+ if(val==='install'&&current)return;
+ current=Object.hasOwn(app,val)?val:'schnittkontrolle';
+ for(const key of Object.keys(app)) $('demo-'+key).hidden=key!==current;
+ for(const a of document.querySelectorAll('.links a')){
+   if(a.hash==='#'+current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+ const [name,benefit,requirements,prompt]=app[current];
+ $('name').textContent=name;
+ $('benefit').textContent=benefit;
+ $('req').textContent=requirements;
+ $('prompt').textContent=prompt;
+ $('commands').textContent='codex plugin marketplace add DavidPersonalDeveloperSpace/spurkauz-plugins\ncodex plugin add '+current+'@spurkauz';
+ $('confirm').textContent='';$('slugStatus').textContent='';
+ document.title=name+' · Spurkauz';
+ if(val!=='install')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',setTab);
+setTab();
+for(const link of document.querySelectorAll('.continue')){
+ link.addEventListener('click',e=>{e.preventDefault();$('install').focus({preventScroll:true});$('install').scrollIntoView()});
+}
+for(const button of document.querySelectorAll('[data-copy]'))button.onclick=async()=>{
+ const node=$(button.dataset.copy), status=button.dataset.copy==='slug'?$('slugStatus'):$('confirm');
+ try{await navigator.clipboard.writeText(node.textContent);status.textContent=button.dataset.copy==='slug'?'Quelle kopiert.':button.dataset.copy==='prompt'?'Text für den Chat kopiert.':'Beide Terminalbefehle kopiert.'}
+ catch{window.getSelection().selectAllChildren(node);status.textContent='Der Text ist markiert. Du kannst ihn jetzt kopieren.'}
+};
+const intro=$('message').textContent;
+const fmt=x=>x.toFixed(1).replace('.',',');
+let stage=0;
+function preview(){
+ const text=stage?'Die Uhr am Bahnsteig\ngeht drei Minuten vor.':'Die Uhr am Bahnsteig geht drei Minuten vor.';
+ const duration=stage===2?2600:2000;
+ const findings=checkTimes('1\n00:00:00,000 --> 00:00:02,'+(stage===2?'600':'000')+'\n'+text,duration,true);
+ const size=Math.max(...text.split('\n').map(l=>Array.from(l).length));
+ const rate=Array.from(text.replace('\n',' ')).length*1000/duration;
+ $('line').textContent=text;
+ $('size').textContent=size+' Zeichen';
+ $('speed').textContent=fmt(rate)+' Zeichen/s';
+ $('time').textContent=fmt(duration/1000)+' s';
+ $('bar').classList.toggle('ext',stage===2);
+ $('size').classList.toggle('ok',!findings.some(x=>x.includes('Zeile')));
+ $('speed').classList.toggle('ok',!findings.some(x=>x.includes('Zeichen/s')));
+ $('message').textContent=[intro,'Die Zeilen passen. Für denselben Satz bleiben dir immer noch zwei Sekunden. Gib ihm etwas mehr Zeit.','Beide Ziele erreicht. Der Umbruch verkürzt die Zeilen. Die zusätzliche Zeit senkt das Lesetempo. Prüfe beim Schnitt auch, ob noch Platz vor dem nächsten Satz ist.'][stage];
+ $('message').classList.toggle('good',findings.length===0);
+ $('again').hidden=stage===0;
+ $('split').textContent=['Zeile teilen ↵','0,6 Sekunden länger zeigen','Eigene SRT testen ↓'][stage];
+}
+function openCheck(){$('own').open=true;$('own').scrollIntoView({block:'start'})}
+$('split').onclick=()=>{if(stage===2){openCheck();return}stage++;preview()};
+$('again').onclick=()=>{stage=0;preview();$('split').focus()};
+$('more').onclick=openCheck;
+$('test').onclick=()=>{
+ const errors=checkTimes($('srt').value,Number($('length').value),true);
+ $('found').textContent=errors.slice(0,25).join('\n')+(errors.length>25?'\nWeitere Hinweise: '+(errors.length-25):'')||'Keine Auffälligkeit bei Zeiten und Lesbarkeit nach diesen Zielen. Prüfe noch den Wortlaut und die Synchronität.';
+ $('found').scrollIntoView({block:'nearest'});
+};
+$('srt').oninput=$('length').oninput=()=>{$('found').textContent=''};
+const sample=$('srt').value;
+let own=null;
+$('example').onclick=()=>{
+ if(own&&$('srt').value===sample&&$('length').value==='5000'){
+   [$('srt').value,$('length').value]=own;own=null;$('example').textContent='Beispiel laden';
+ }else{
+   if($('srt').value!==sample||$('length').value!=='5000'){own=[$('srt').value,$('length').value];$('example').textContent='Eigene Eingabe zurückholen'}
+   $('srt').value=sample;$('length').value='5000';
+ }
+ $('found').textContent='';
+};
+const choices=[...$('choice').querySelectorAll('button')];
+choices.forEach((b,i)=>b.onclick=()=>{
+ choices.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+ $('clue').textContent=['Noch zu früh. Um 21:14 Uhr stand der Koffer noch am Bahnsteig. Ab wann durfte er in die Gondel?','Richtig. 21:17 minus drei Minuten ergibt 21:14. Ab 21:15 bleiben fünf mögliche Gondeln. Welche davon trägt den Koffer?','21:18 ist möglich. Aber welche Abfahrt wäre die früheste? Zieh zuerst die drei Minuten ab.'][i];
+ $('clue').classList.toggle('good',i===1);
+});
+const base=$('case').textContent, ask=$('reason').textContent;
+let second=false;
+for(const btn of [$('yes'),$('no')])btn.onclick=()=>{
+ const correct=(btn===$('yes'))!==second;
+ const reason=second?'Der Planeintrag ersetzt nur die Zustimmung. Ohne den Eintrag zum Bremsentest muss das Rad stehen bleiben.':'Der Planeintrag ersetzt die Zustimmung. Der Bremsentest ist im Buch bestätigt. Sam darf fahren.';
+ for(const b of [$('yes'),$('no')])b.setAttribute('aria-pressed',String(b===btn));
+ $('reason').classList.toggle('good',correct);
+ $('reason').textContent=(correct?'Richtig. ':'Schau noch einmal hin. ')+reason;
+ $('vary').hidden=false;
+};
+$('vary').onclick=()=>{
+ second=!second;
+ $('case').textContent=second?base.replace('Der Bremsentest ist im Buch bestätigt.','Der Bremsentest wurde gemacht, im Buch fehlt aber die Bestätigung.'):base;
+ $('reason').textContent=ask;
+ $('reason').classList.remove('good');
+ for(const b of [$('yes'),$('no')])b.removeAttribute('aria-pressed');
+ $('vary').hidden=true;$('vary').textContent=second?'Erster Fall ↻':'Eine Sache ändern →';$('yes').focus();
+};
+
+</script>
+</body></html>

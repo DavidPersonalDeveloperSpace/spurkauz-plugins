@@ -31,7 +31,7 @@ def allowed():
     files = {CATALOG, "README.md", "README.en.md", "CONTRIBUTING.md", "CHANGELOG.md", "HINWEISE.md",
              "LICENSE", "SECURITY.md", ".gitattributes", ".gitignore", ".github/ISSUE_TEMPLATE/fehler.md",
              ".github/pull_request_template.md", ".github/workflows/checks.yml", "docs/.nojekyll",
-             "docs/index.html", "docs/elf-sekunden.html", "tests/test_plugins.py", "tests/test_release.py",
+             "docs/index.html", "docs/start.html", "docs/elf-sekunden.html", "tests/test_plugins.py", "tests/test_release.py",
              "tests/browser.test.cjs", "tests/test_erweiterungen.py", "tools/release.py", "tools/pages.py",
              "docs/faehre.html", "docs/schliessfach.html", "docs/bericht.html", "docs/lernraum.html"}
     for asset in ("banner.png", "kauz.svg", "studio.css", "studio.js"):

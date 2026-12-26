@@ -4,7 +4,11 @@
 
 Drei kleine Werkzeuge für Leute, die es genau wissen wollen. Jedes Plugin lässt sich einzeln installieren. Die Demos funktionieren offline. Die Anleitungen und Beispiele sind auf Deutsch.
 
-**Sofort ausprobieren** — Den Projektordner entpacken und [docs/index.html](docs/index.html) im Browser öffnen. Auf GitHub zeigt der Dateilink den Quelltext. Für die lokale Vorschau das Projekt über **Code → Download ZIP** herunterladen.
+**Direkt im Browser ausprobieren** · Ohne Installation und ohne Codex
+
+[Untertitel testen](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html#schnittkontrolle) · [Einen Fall lösen](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html#fallprobe) · [Eine mündliche Prüfung üben](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html#pruefgespraech)
+
+**Offline ausprobieren** · Über **Code → Download ZIP** den Projektordner herunterladen, entpacken und [docs/index.html](docs/index.html) im Browser öffnen. Auf GitHub zeigt der Dateilink den Quelltext.
 
 | Plugin | Was es prüft | Beispiel |
 |---|---|---|
