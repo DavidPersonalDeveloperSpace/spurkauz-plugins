@@ -1,38 +1,73 @@
 "use strict";
 
-function checkTimes(text, limit, readability=false) {
-  if (limit !== null && (!Number.isSafeInteger(limit) || limit < 1)) return ["Bitte eine positive ganze Laufzeit angeben."];
-  const body = text.replace(/\r\n?/g, "\n").trim();
-  if (!body) return ["Der Untertiteltext fehlt."];
-  if (text.length > 100000) return ["Bitte höchstens 100.000 Zeichen auf einmal prüfen."];
-  const problems = [];
+// Offsets refer to the LF-normalised textarea, including leading blank lines.
+function scanSrt(text, limit, readability = true) {
+  const blocks = [], issues = [];
+  const invalid = error => ({blocks, issues, error});
+  if (limit !== null && (!Number.isSafeInteger(limit) || limit < 1))
+    return invalid("Bitte eine positive ganze Laufzeit angeben.");
+  if (text.length > 100000) return invalid("Bitte höchstens 100.000 Zeichen auf einmal prüfen.");
+  const source = text.replace(/\r\n?/g, "\n");
+  if (!source.trim()) return invalid("Der Untertiteltext fehlt.");
+  if (source.includes("\0")) return invalid("Der Text enthält ein ungültiges Nullzeichen. Bitte als UTF-8 einfügen.");
   const stamp = "(\\d{2,3}):([0-5]\\d):([0-5]\\d),(\\d{3})";
   const pair = new RegExp("^" + stamp + "[ \\t]+-->[ \\t]+" + stamp + "$");
-  const time = (m, i) => (+m[i] * 3600 + +m[i+1] * 60 + +m[i+2]) * 1000 + +m[i+3];
-  let prev = 0;
-  body.split(/\n[ \t]*\n(?:[ \t]*\n)*/).forEach((part, i) => {
+  const millis = (m, i) => (+m[i]*3600 + +m[i+1]*60 + +m[i+2])*1000 + +m[i+3];
+  let prev = 0, prior = null, offset = source.length - source.trimStart().length;
+  const body = source.trim();
+  const separator = /\n[ \t]*\n(?:[ \t]*\n)*/g;
+  let from = 0;
+  while (from < body.length) {
+    const gap = separator.exec(body);
+    const part = body.slice(from, gap ? gap.index : body.length);
     const lines = part.split("\n");
-    const start = "Block " + (i + 1) + " – ";
-    if (lines[0].trim() !== String(i + 1)) problems.push(start + "Nummerierung prüfen.");
+    const start = offset + from;
+    from = gap ? separator.lastIndex : body.length;
+    const block = {index:blocks.length, start, end:start + part.length, lines, prior, prev};
+    blocks.push(block);
+    const flag = (kind, message) => issues.push({index:block.index, kind, message});
+    if (lines[0].trim() !== String(block.index+1)) flag("number","Nummerierung prüfen.");
     const m = (lines[1] || "").trim().match(pair);
-    if (!m) { problems.push(start+"Zeitangabe fehlt oder ist ungültig."); return; }
-    const a = time(m,1), b = time(m,5);
-    const visible=lines.slice(2).map(l=>l.replace(/<\/?(?:i|b|u|font)(?:\s+[^>]*)?>/gi,"").trim().normalize("NFC")).filter(Boolean);
-    if (!visible.length) problems.push(start + "Text fehlt.");
-    if (lines.slice(2).some(x => x.includes("-->"))) problems.push(start + "Vor der nächsten Zeitangabe fehlt eventuell eine Leerzeile.");
-    if (a >= b) problems.push(start + "Ende liegt nicht nach dem Start.");
-    if (a < prev) problems.push(start + "Überschneidung oder falsche Reihenfolge (" + (prev-a) + " ms).");
-    if (limit !== null && b > limit) problems.push(start + "Endet " + (b-limit) + " ms nach dem Video.");
-    if(readability){
-      if(visible.length>2) problems.push(start+visible.length+" Zeilen. Auf zwei Zeilen kürzen oder teilen.");
-      const max=Math.max(0,...visible.map(l=>[...l].length));
-      if(max>36) problems.push(start+"Längste Zeile hat "+max+" Zeichen. Ziel höchstens 36.");
-      const cps=[...visible.join(" ")].length*1000/(b-a);
-      if(b>a&&cps>17) problems.push(start+cps.toFixed(1).replace(".",",")+" Zeichen/s. Text kürzen oder länger zeigen (Ziel 17).");
+    if (!m) {
+      flag("stamp","Zeitangabe fehlt oder ist ungültig.");
+      continue;
     }
-    prev = Math.max(prev,b);
-  });
-  return problems;
+    const a = millis(m,1), b = millis(m,5);
+    const visible = lines.slice(2)
+      .map(l => l.replace(/<\/?(?:i|b|u|font)(?:\s+[^>]*)?>/gi,"").trim().normalize("NFC"))
+      .filter(Boolean);
+    const count = [...visible.join(" ")].length;
+    Object.assign(block, {a, b, count, visible});
+    if (!visible.length) flag("empty","Text fehlt.");
+    if (lines.slice(2).some(x => x.includes("-->"))) flag("gap","Vor der nächsten Zeitangabe fehlt eventuell eine Leerzeile.");
+    if (a >= b) flag("order","Ende liegt nicht nach dem Start.");
+    if (a < prev) {
+      if (a < blocks[prior].a || b <= a) flag("sequence","Falsche Reihenfolge der Zeitangaben.");
+      else flag("overlap","Überschneidung mit Block " + (prior+1) + " (" + (Math.min(prev,b)-a) + " ms).");
+    }
+    if (limit !== null && b > limit) flag("late","Endet " + (b-limit) + " ms nach dem Video.");
+    if (readability) {
+      if (visible.length>2) flag("rows",visible.length+" Zeilen. Auf zwei Zeilen kürzen oder teilen.");
+      const max = visible.reduce((n,l) => Math.max(n,[...l].length), 0);
+      if (max>36) flag("long","Längste Zeile hat "+max+" Zeichen. Ziel höchstens 36.");
+      if (b>a && count*1000>17*(b-a)) {
+        const rate = count*1000/(b-a);
+        const speed = rate<17.05 ? "Knapp über 17" : rate.toFixed(1).replace(".",",");
+        flag("fast",speed+" Zeichen/s. Text kürzen oder länger zeigen (Ziel 17).");
+      }
+    }
+    if (b>a && b>prev) {prev=b; prior=block.index}
+  }
+  return {blocks, issues, limit, source, error:null};
+}
+
+function issueText(issue) {
+  return "Block " + (issue.index+1) + " – " + issue.message;
+}
+
+function checkTimes(text, limit, readability=false) {
+  const report = scanSrt(text, limit, readability);
+  return report.error ? [report.error] : report.issues.map(issueText);
 }
 
 function init() {
@@ -45,9 +80,12 @@ function init() {
     schnittkontrolle:"Prüfe mit $schnittkontrolle die Beispieluntertitel und erkläre mir beide Fehler.",
     pruefgespraech:"Starte mit $pruefgespraech die Übung im Atelier Nord. Stelle immer nur eine Frage."
   };
+  const hosted = location.protocol === "https:" || location.protocol === "http:";
+  const catalog = hosted ? "DavidPersonalDeveloperSpace/spurkauz-plugins" : ".";
+  if (hosted) $("setup").textContent = "Füge den Spurkauz-Katalog mit einer kompatiblen Codex-CLI einmal hinzu. Wähle dein Plugin und führe die Befehle im Terminal aus. Wenn du den Katalog schon hast, genügt die zweite Zeile.";
   $("plugin").onchange = () => {
     const name=$("plugin").value;
-    $("cmd").textContent="codex plugin marketplace add .\ncodex plugin add "+name+"@spurkauz";
+    $("cmd").textContent="codex plugin marketplace add "+catalog+"\ncodex plugin add "+name+"@spurkauz";
     $("copy").textContent="Befehle kopieren";
     $("use").textContent="„"+uses[name]+"“";
   };
@@ -130,4 +168,4 @@ function init() {
   render();
 }
 if (typeof document !== "undefined") init();
-if (typeof module !== "undefined") module.exports={checkTimes};
+if (typeof module !== "undefined") module.exports={checkTimes, scanSrt, issueText};

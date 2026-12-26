@@ -1,8 +1,8 @@
 # Spurkauz
 
-**[Check an SRT file in your browser](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html#srt)**. Choose a UTF-8 subtitle file or paste the text. The check runs locally and flags overlapping captions, missing text and fast reading speeds. Enter the video duration in milliseconds to check the last timestamp against the end of the video.
+**[Check and edit an SRT file in your browser](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/srt/)**. Choose a UTF-8 subtitle file or paste the text. Review individual findings, preview a suggested change and save a separate copy. Your file stays on your device. Enter the video length in milliseconds to check the final timestamp. Choose **Beispiel prüfen** to try the two timing fixes on our sample.
 
-Spurkauz includes three independently installable Codex plugins. The interfaces and examples are in German. For offline use, extract [the complete archive](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/releases/latest) and open [docs/index.html](docs/index.html).
+Spurkauz includes three independently installable Codex plugins. The interfaces and examples are in German. For offline use, extract [the current source archive](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/archive/refs/heads/main.zip) and open [docs/index.html](docs/index.html).
 
 | Plugin | What it does |
 |---|---|

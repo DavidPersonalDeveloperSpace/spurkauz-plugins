@@ -4,9 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Prüfe eine Untertitelzeile, löse die erste Spur eines Seilbahnkrimis oder versuche eine mündliche Prüfung. Drei kostenlose Proben von Spurkauz.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Blv52JvnAI/JOqGC2KUpOX5b2jO4AotiR4HW05hBkZk='; style-src 'sha256-j6Y255K/LZnWAWEr5hygMUJpBgPny7+1WHYM5aeuYbY='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GD7rNKrnyjWV+dQ5hdCDpHwueI5Mrf/bznTMHyw8aks='; style-src 'sha256-015jzdKGGyMqUldaZUyULh8R6ZaVNj5umeFcbANiszc='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="theme-color" content="#faf8f1">
-<title>Spurkauz · Drei kurze Proben</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Spurkauz">
+<meta property="og:title" content="Spurkauz · Was hast du übersehen?">
+<meta property="og:description" content="Untertitel prüfen, einen Krimi lösen oder eine Prüfung üben. Drei Werkzeuge, die du direkt im Browser ausprobieren kannst.">
+<meta property="og:url" content="https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html">
+<meta property="og:image" content="https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/assets/spurkauz-social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Spurkauz · Was hast du übersehen?">
+<meta name="twitter:card" content="summary_large_image">
+<title>Spurkauz · Untertitel, Krimi und Prüfgespräch</title>
 <link rel="icon" href="assets/kauz.svg">
 <style>
 *{box-sizing:border-box}
@@ -93,36 +104,199 @@ footer{justify-content:space-between;gap:14px;padding:24px 0;font-size:14px;colo
 }
 @media(max-width:480px){.hero .lead{font-size:16px}.links{gap:6px}.links a{font-size:13px;letter-spacing:-.3px}.links a::before{display:none}.gh{font-size:14px}.movie .corner,.movie .stamp{font-size:10px;left:10px;top:9px}.movie .stamp{left:auto;right:10px}.hero h1 em{white-space:normal;display:block}.option{min-height:46px}.hero .actions .primary{flex-grow:1}.row{flex-wrap:wrap}.inner{width:90%}.notes{font-size:15px}}
 @media(max-width:355px){.links a{font-size:12px}.hero h1{font-size:39px}.readout strong{font-size:14px}.row b{font-size:10px}.row{gap:2px}.gh span{display:none}}
+/* Real-time example and navigation */
+.skip{position:absolute;left:1rem;top:-8rem;z-index:5;padding:12px;background:var(--ink);color:white}
+.skip:focus{top:12px}
+h1,.tool-lockup,.report h2{text-wrap:balance}
+.primary,.option,.apply,.pager button,.exampleRun,.links a,.action,.reset,.copy,.clockPlay{transition:background-color .17s,color .17s,transform .17s}
+button:not(:disabled):active{transform:translateY(1px)}
+button:disabled{cursor:default}
+.primary:focus-visible,#install button:focus-visible{outline-color:#5896e8}
+#install button:focus-visible{outline-color:var(--gold)}
+.hero .actions{gap:10px 20px}
+#more{font-size:16px}
+.clockPlay{position:absolute;bottom:12px;left:14px;display:flex;align-items:center;gap:8px;color:white;background:var(--ink);padding:9px 13px;border:1px solid #fff9;border-radius:22px;font-size:14px;min-height:42px;font-weight:650}
+.clockPlay:before{content:"";width:0;height:0;border-left:10px solid var(--gold);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.clockPlay[aria-pressed=true]:before{width:10px;height:10px;border:0;background:var(--gold)}
+.clockPlay:hover{background:#294363}
+.clockPlay:focus-visible{outline-color:var(--gold);outline-offset:2px}
+#bar{position:relative;overflow:hidden}
+#bar::after{content:"";position:absolute;inset:0;background:#fff9;transform:scaleX(0);transform-origin:left}
+#bar.playing::after{animation:runbar 2s linear forwards}
+#bar.ext.playing::after{animation-duration:2.6s}
+@keyframes runbar{to{transform:scaleX(1)}}
+#demo-schnittkontrolle .scene .movie{isolation:isolate}
+#demo-schnittkontrolle .scene .caption-zone.finished{color:var(--mint);font-style:italic;font-weight:500}
+.clock-steps{display:grid;grid-template-columns:repeat(3,1fr);margin:14px -6px -4px;border-top:1px solid var(--line);padding-top:12px;gap:4px;text-align:center}
+.clock-steps span{font-size:13px;font-weight:500;color:var(--fog)}
+.clock-steps strong{display:block;color:var(--ink);font-size:19px;font-variant-numeric:tabular-nums}
+.clock-steps span:last-child strong{color:#14624f}
+mark{color:var(--ink);background:#ffdfbd;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#answer .primary{flex-basis:100%}
+.option.right[aria-pressed=true]{background:#17624e;color:white}
+.option.wrong[aria-pressed=true]{background:#96391f;color:white}
+@media (max-width:780px){
+  .hero .actions{gap:6px 12px}.hero .actions #more{font-size:15px}
+  .clockPlay{left:10px;bottom:8px;font-size:13px;padding:8px 11px;min-height:40px}
+  .clockPlay .wide{display:none}
+  .hero h1{max-width:100%}
+}
+@media (max-width:480px){
+  #demo-schnittkontrolle .actions #split{flex:1}
+  #demo-schnittkontrolle .actions #more{flex:1;justify-content:center}
+  #demo-schnittkontrolle .actions #again{min-height:42px}
+  #demo-schnittkontrolle .hero .actions{margin-top:0}
+  .hero .actions #split,.hero .actions #more{min-width:0;padding:12px 4px;line-height:1.28}
+}
+@media(max-width:355px){.hero .actions #split,.hero .actions #more{font-size:14px}.hero .actions #again{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* The editor is its own entry point on small screens. */
+#own{scroll-margin:6px;padding:0 0 24px;border-top:1px solid var(--line)}
+#own>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:21px 0;list-style:none;border-radius:2px}
+#own>summary::-webkit-details-marker{display:none}
+#own>summary:focus:not(:focus-visible){outline:none}
+.tool-lockup{display:flex;align-items:center;gap:14px;line-height:1.1;letter-spacing:-.043em;font-size:clamp(23px,3vw,34px);font-weight:760}
+.tool-lockup svg{width:49px;flex-shrink:0;height:49px}
+.tool-lockup small{display:block;color:var(--blue);font-weight:650;font-size:11px;margin-bottom:3px}
+#own .expander{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:50%;border:1px solid #9faab5}
+.expander:before{content:"";width:10px;height:10px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}
+#own[open] .expander:before{transform:translateY(2px) rotate(225deg)}
+#own summary:hover .expander{background:var(--gold);border-color:transparent}
+.desk{display:grid;grid-template-columns:1fr .95fr;gap:clamp(22px,4vw,60px);align-items:start}
+.editor,.report{min-width:0;position:relative}
+.intro-note{line-height:1.43;color:#35485e;max-width:56ch}
+#own .note{font-size:14px;line-height:1.45;margin:6px 0 0}
+#dropbox{margin:18px 0 15px;position:relative;border:1px dashed #5984ad;background:#edf3fb;padding:17px;border-radius:12px}
+#dropbox.over{background:var(--mint);border-color:#116351}
+#own #dropbox label{font-size:16px;cursor:pointer;margin:0}
+#own .load{width:100%;margin-top:9px;padding:0;background:none;border:0;line-height:1.3;text-overflow:ellipsis;cursor:pointer;font-size:14px;color:var(--fog);border-radius:6px}
+#own .load::file-selector-button{background:var(--ink);color:#fff;font-size:15px;padding:12px 17px;border-radius:7px;min-height:44px}
+#own .load:hover::file-selector-button{background:var(--blue)}
+.fieldLine,.dur,.dur>div,.reportTop,.pager,.underDesk{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#own label{font-size:16px;line-height:1.3;margin:0}
+.fieldLine{margin:0 0 7px}
+.fieldLine label{flex:none}
+#sourceName{min-width:0;font:13px/1.3 ui-monospace,Menlo,monospace;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:var(--blue)}
+#own textarea{border:1px solid #929fb0;line-height:1.5;resize:vertical;min-height:125px;letter-spacing:-.02em;scrollbar-gutter:stable}
+#own textarea.measure{height:1px;min-height:0;position:absolute;visibility:hidden;resize:none;margin:0}
+textarea::selection{background:#ffe5a0;color:var(--ink)}
+.dur{margin-top:14px;flex-wrap:wrap}
+.dur label span,.dur div span{font-weight:400;font-size:14px;color:var(--fog)}
+.dur input{width:134px;max-width:100%;min-height:43px;padding:8px 10px;font-size:16px}
+.dur div{gap:6px}
+#own .actions{margin-top:17px;gap:6px 20px}
+#own .primary,.apply{min-height:46px;font-size:16px;border-radius:8px;padding:12px 20px}
+.editor .reset,#own .action{font-size:15px}
+#own .fileError{font-size:15px;line-height:1.4;margin:-2px 0 14px;padding:10px;background:#ffe8df;color:#843218}
+.report{padding:clamp(20px,2.4vw,33px);border:1px solid #c5cbcf;border-radius:18px;background:#fffefa;box-shadow:0 5px 0 #15253712;overflow-wrap:anywhere;scroll-margin-block:14px;outline:none}
+.report:focus-visible{outline:2px solid #2362af;outline-offset:3px}
+.reportTop{min-height:34px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.report .marker{color:#435670;font-size:12px}
+.report #undo{padding:4px 0;font-weight:600;color:var(--blue)}
+.report h2{font-size:clamp(27px,2.7vw,37px);letter-spacing:-.04em;margin:19px 0 7px}
+#reportMeta,.report #advice,#emptyReport p{line-height:1.46;color:var(--fog);font-size:16px}
+#emptyReport img{display:block;width:100%;height:auto;border-radius:10px;margin:22px auto 16px}
+.exampleRun{display:inline-flex;align-items:center;gap:14px;text-decoration:underline;text-underline-offset:5px;font-weight:700;font-size:16px;min-height:44px;margin:4px 0 0}
+.exampleRun:hover,.underDesk button:hover{color:var(--blue)}
+.pager{margin:15px 0 10px;justify-content:flex-start;gap:8px;font-variant-numeric:tabular-nums}
+.pager button{height:42px;width:42px;border-radius:8px;background:var(--ink);color:white;font-size:21px;flex:none}
+.pager button:hover:not(:disabled){background:var(--blue)}
+.pager button:disabled{background:#ebece9;color:#626e7a}
+.pager #prev{margin-right:auto}.pager #next{margin-left:auto}
+#own .pager label,.pager span{font-size:14px;font-weight:550}
+#which{width:4.7em;font-size:16px;text-align:center;padding:6px 3px;height:38px;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+#which::-webkit-inner-spin-button,#which::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#own #found:not(:empty){font-size:16px;font-weight:620;line-height:1.38;color:#78300f;background:#fff0df;border:0;border-radius:7px;padding:12px 15px;margin-top:12px}
+#report:has(#saveGroup:not([hidden])):has(#inspect[hidden]) #found:not(:empty){background:#d6f5e9;color:#155a4a}
+.screen{padding:15px 13px 17px;margin:14px 0;border-radius:9px;background:var(--ink);color:white;text-align:center}
+#clock,#change{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:-.3px;font-size:14px}
+#clock{color:#a7e4d2;font-size:clamp(12px,1.3vw,15px)}
+#subtitle{white-space:pre-wrap;font-size:18px;font-weight:670;margin-top:6px;max-height:6.5em;overflow:auto;line-height:1.35}
+#changeBox{background:#e5f7f0;border-left:3px solid #2b836c;color:#104938;padding:11px 14px;border-radius:4px;margin-top:12px}
+#changeBox .marker{display:block;font-size:11px;color:#226754;margin-bottom:5px}
+.apply{background:var(--ink);color:white;line-height:1.3;font-weight:650}
+.apply:hover{background:var(--blue)}
+#saveGroup{margin:18px 0 0}
+#actionNote:not(:empty){margin-top:13px;color:#185845;font-size:15px}
+.underDesk{border-top:1px solid var(--line);margin:26px 0 0;gap:5px 18px;font-size:14px;flex-wrap:wrap}
+#linkStatus{margin-right:auto;color:#1c5e4d;overflow-wrap:anywhere}
+#linkStatus:empty{display:none}
+#afterCheck{max-width:100%!important}
+@media(max-width:810px){
+ .desk{grid-template-columns:minmax(0,1fr);gap:22px}
+ #own>summary{padding:15px 0}
+ .tool-lockup svg{width:37px;height:37px}.tool-lockup{gap:8px}
+ .tool-lockup small{font-size:10px;letter-spacing:1px}
+ #emptyReport img{max-width:400px}
+ .intro-note{font-size:16px}
+ .report{padding:18px}.report h2{margin-top:13px}
+ #own .actions{margin-top:14px}
+}
+@media(max-width:480px){
+ #own .expander{width:32px;height:32px}.tool-lockup{font-size:21px}
+ .fieldLine label,#own label{font-size:15px}
+ #dropbox{margin:14px 0;padding:13px}
+ #own .note{font-size:13px}
+ #own textarea{height:132px}
+ .dur{margin-top:12px}
+ .dur input{width:110px}
+ #own .actions{gap:4px 13px}
+ #own .primary,.apply{padding:11px 13px}
+ #own .pager{gap:5px}.pager button{width:38px;height:40px}
+ #which{width:3.3em}#change{font-size:13px}
+ #own .reset{font-size:14px;min-height:42px}
+ .reportTop{min-height:29px;padding-bottom:6px}
+ .report .actions .apply{flex:1;min-width:148px}
+ .report .actions{flex-wrap:wrap}
+}
+@media(max-width:355px){
+ .tool-lockup small{font-size:9px}.tool-lockup{font-size:19px}
+ #own .pager label,.pager span{font-size:13px}
+ .pager button{width:34px}#own .actions{gap:3px 11px}
+ #clock{font-size:11px}#change{font-size:12px}
+ .dur{gap:5px}.dur input{width:98px}
+ .dur label span{font-size:12px}
+}
+
+.tools .reset{overflow-wrap:anywhere;max-width:100%}.tools{min-width:0}.foot .hint{flex:1}.tools{gap:7px 18px}
 </style>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="index.html"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>Spurkauz</title><path fill="#142438" d="M7 10Q25 12 50 24Q74 12 93 10L88 34Q94 47 89 62Q83 81 50 94Q17 81 11 62Q6 48 12 34Z"/><path fill="#FFFCF3" d="M15 25Q40 26 50 40Q60 26 85 25L81 35A19 19 0 1 1 50 55A19 19 0 1 1 19 35Z"/><g fill="#142438"><circle cx="33" cy="47" r="11"/><circle cx="67" cy="47" r="11"/></g><g fill="#FFFCF3"><circle cx="36" cy="43" r="3.2"/><circle cx="70" cy="43" r="3.2"/></g><path fill="#FFBC43" d="m41 64 9-7 9 7-9 13Z"/></svg>Spurkauz</a>
+<a class="skip" href="#proben">Zum Inhalt</a>
+<header class="wrap"><a class="brand" aria-label="Spurkauz – alle Demos" href="index.html"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>Spurkauz</title><path fill="#142438" d="M7 10Q25 12 50 24Q74 12 93 10L88 34Q94 47 89 62Q83 81 50 94Q17 81 11 62Q6 48 12 34Z"/><path fill="#FFFCF3" d="M15 25Q40 26 50 40Q60 26 85 25L81 35A19 19 0 1 1 50 55A19 19 0 1 1 19 35Z"/><g fill="#142438"><circle cx="33" cy="47" r="11"/><circle cx="67" cy="47" r="11"/></g><g fill="#FFFCF3"><circle cx="36" cy="43" r="3.2"/><circle cx="70" cy="43" r="3.2"/></g><path fill="#FFBC43" d="m41 64 9-7 9 7-9 13Z"/></svg>Spurkauz</a>
 <nav class="links" aria-label="Die drei Proben"><a href="#schnittkontrolle">Schnittkontrolle</a><a href="#fallprobe">Fallprobe</a><a href="#pruefgespraech">Prüfgespräch</a></nav>
 <a class="gh" href="https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins">GitHub <span aria-hidden="true">↗</span></a></header>
-<main>
+<main id="proben">
 <section class="wrap" id="demo-schnittkontrolle">
 <div class="hero">
 <div class="copydeck">
 <p class="eyebrow">01 &nbsp; / &nbsp; Untertitel prüfen</p>
 <h1>Reichen <em>zwei Zeilen?</em></h1>
 <p class="lead">Du hast zwei Sekunden für einen Satz mit 43 Zeichen. Was ändert sich, wenn du ihn auf zwei Zeilen verteilst?</p>
-<div class="actions"><button id="split" class="primary">Zeile teilen <b aria-hidden="true">↵</b></button><button type="button" class="reset" id="again" hidden>Zurücksetzen</button></div>
+<div class="actions"><button id="split" class="primary">Zeile teilen <b aria-hidden="true">↵</b></button><button id="more" class="action">Eigene SRT prüfen ↓</button><button type="button" class="reset" id="again" hidden>Zurücksetzen</button></div>
 <p class="result" role="status" id="message">Für diese Probe gelten höchstens 36 Zeichen pro Zeile und 17 Zeichen pro Sekunde.</p>
 </div>
 <figure class="scene" aria-label="Untertitelprobe mit Lesetempo">
-<div class="movie"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="500" height="250" viewBox="0 0 500 250" role="img"><title>Fallprobe</title><rect x="0" y="0" width="500" height="250" rx="0" fill="#A7E4D2"/><circle cx="377" cy="98" r="63" fill="#FFFCF3"/><path fill="#53AA97" d="M0 192 108 78l51 57 37-29 86 82 110-77 108 73v96H0Z"/><path fill="#FFFCF3" d="M74 114l34-36 32 36-32-14-13 18 2-11Z"/><path fill="#226A66" d="M0 150l100 56 33-15 115 56 66-26 60-47 41 13 85-65v150H0Z"/><g stroke="#142438" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-12 -4Q211 58 512 88M-12 5Q211 67 512 97M240 54l12 29-8 12v15" /></g><path fill="#142438" d="M223 47l39 7-2 12-39-7z"/><g stroke="#142438" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M194 113L208 99h72l14 14 8 54-11 30h-94l-11-30Z" fill="#FFBC43"/><path d="M193 158l5-40h92l5 40Z" fill="#FFFCF3"/><path d="M223 118v40m42-40v40M188 168h112"/></g><path fill="#142438" d="M200 177h89l-4 9h-81zm7 20h74v7h-74z"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(0 159) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(26 171) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(52 183) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(78 195) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(104 207) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(130 219) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(326 207) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(357 197) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(388 187) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(419 177) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(450 167) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(481 157) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(512 147) scale(1.7 2.5)"/></svg><span class="corner">FALKENGRAT</span><span class="stamp" id="time">2,0 s</span></div>
+<div class="movie"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="500" height="250" viewBox="0 0 500 250" role="img"><title>Fallprobe</title><rect x="0" y="0" width="500" height="250" rx="0" fill="#A7E4D2"/><circle cx="377" cy="98" r="63" fill="#FFFCF3"/><path fill="#53AA97" d="M0 192 108 78l51 57 37-29 86 82 110-77 108 73v96H0Z"/><path fill="#FFFCF3" d="M74 114l34-36 32 36-32-14-13 18 2-11Z"/><path fill="#226A66" d="M0 150l100 56 33-15 115 56 66-26 60-47 41 13 85-65v150H0Z"/><g stroke="#142438" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-12 -4Q211 58 512 88M-12 5Q211 67 512 97M240 54l12 29-8 12v15" /></g><path fill="#142438" d="M223 47l39 7-2 12-39-7z"/><g stroke="#142438" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M194 113L208 99h72l14 14 8 54-11 30h-94l-11-30Z" fill="#FFBC43"/><path d="M193 158l5-40h92l5 40Z" fill="#FFFCF3"/><path d="M223 118v40m42-40v40M188 168h112"/></g><path fill="#142438" d="M200 177h89l-4 9h-81zm7 20h74v7h-74z"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(0 159) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(26 171) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(52 183) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(78 195) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(104 207) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(130 219) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(326 207) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(357 197) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(388 187) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(419 177) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(450 167) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(481 157) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(512 147) scale(1.7 2.5)"/></svg><span class="corner">FALKENGRAT</span><span class="stamp" id="time">2,0 s</span><button type="button" class="clockPlay" id="play" aria-pressed="false" aria-label="Lesetest starten">Lesetest<span class="wide">starten</span></button></div>
 <div class="caption-zone" id="line">Die Uhr am Bahnsteig geht drei Minuten vor.</div>
 <div class="scale" aria-hidden="true"><span id="bar"></span></div>
 <figcaption class="readout"><div>Längste Zeile<strong id="size">43 Zeichen</strong></div><div>Lesetempo<strong id="speed">21,5 Zeichen/s</strong></div></figcaption>
 </figure>
 </div>
-<div class="foot"><p class="hint">Von 97 Untertitelblöcken aus sieben eigenen Videos lagen 29 über unserem Tempoziel. Daran änderte auch ein Zeilenumbruch nichts.</p><div class="tools"><button id="more" class="action">Eigene SRT testen ↓</button><a class="action continue" href="#install">In Codex nutzen ↓</a></div></div>
-<details id="own"><summary id="srt">Eigene Untertitel prüfen</summary>
-<p>Spurkauz prüft Zeitangaben, Zeilenlänge und Lesetempo direkt im Browser. Deine Untertitel bleiben auf deinem Gerät.</p>
+<div class="foot"><p class="hint">Von 97 Untertitelblöcken aus sieben eigenen Videos lagen 29 über unserem Tempoziel. Daran änderte auch ein Zeilenumbruch nichts.</p><div class="tools"><a class="action continue" href="#install">In Codex nutzen ↓</a></div></div>
+<details id="own">
+<summary id="srt"><span class="tool-lockup"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>Spurkauz</title><path fill="#142438" d="M7 10Q25 12 50 24Q74 12 93 10L88 34Q94 47 89 62Q83 81 50 94Q17 81 11 62Q6 48 12 34Z"/><path fill="#FFFCF3" d="M15 25Q40 26 50 40Q60 26 85 25L81 35A19 19 0 1 1 50 55A19 19 0 1 1 19 35Z"/><g fill="#142438"><circle cx="33" cy="47" r="11"/><circle cx="67" cy="47" r="11"/></g><g fill="#FFFCF3"><circle cx="36" cy="43" r="3.2"/><circle cx="70" cy="43" r="3.2"/></g><path fill="#FFBC43" d="m41 64 9-7 9 7-9 13Z"/></svg><span><small class="marker">Spurkauz · Schnittkontrolle</small>Eigene Untertitel prüfen</span></span><span class="expander" aria-hidden="true"></span></summary>
+<div class="desk">
+<div class="editor">
+<p class="intro-note">Prüfe deine SRT, ändere einzelne Stellen und speichere eine Kopie. Dein Text bleibt auf deinem Gerät.</p>
+<div id="dropbox">
 <label for="localSrt">SRT-Datei öffnen und prüfen</label>
 <input id="localSrt" class="load" type="file" accept=".srt" aria-describedby="fileNote">
-<p class="note" id="fileNote">UTF-8, bis 100.000 Zeichen. Eine Datei ersetzt den Text unten. Dein Original bleibt unverändert.</p>
-<label for="srtText">Oder SRT-Text einfügen</label><textarea rows="5" spellcheck="false" id="srtText" autocomplete="off" placeholder="Hier den Text samt Nummern und Zeitangaben einfügen.">1
+<p class="note" id="fileNote">UTF-8 · bis 100.000 Zeichen · kein Upload</p>
+</div>
+<p class="fileError" id="fileError" hidden role="alert"></p>
+<div class="fieldLine"><label for="srtText">Oder SRT-Text einfügen</label><span id="sourceName"></span></div>
+<textarea rows="6" spellcheck="false" id="srtText" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="1&#10;00:00:01,000 --> 00:00:03,000&#10;Dein erster Untertitel">1
 00:00:00,000 --> 00:00:01,400
 Die Uhr geht vor.
 
@@ -133,10 +307,35 @@ Um genau drei Minuten.
 3
 00:00:03,000 --> 00:00:05,600
 Wann fuhr die Gondel?</textarea>
-<label for="length">Videolänge in Millisekunden (optional)</label><input id="length" type="number" step="1" min="1" value="5000" placeholder="z. B. 60000" autocomplete="off" aria-describedby="lengthNote">
-<p class="note" id="lengthNote">Nur für den Vergleich mit dem Videoende. Eine Minute entspricht 60.000 ms. Im Beispiel dauert der Clip fünf Sekunden.</p>
-<div class="actions"><button class="primary" id="test">Jetzt prüfen</button><button class="reset" id="example">Beispiel laden</button></div>
+<div class="dur">
+<label for="length">Videolänge <span>(optional)</span></label>
+<div><input id="length" type="number" step="1" min="1" value="5000" placeholder="z. B. 5000" inputmode="numeric" autocomplete="off" aria-describedby="lengthNote"><span>ms</span></div>
+</div>
+<p class="note" id="lengthNote">Für den Abgleich mit dem Videoende. 5 s = 5000 ms.</p>
+<div class="actions"><button class="primary" id="test">Jetzt prüfen</button><button class="reset" id="example">Beispiel prüfen</button></div>
+</div>
+<section class="report" id="report" tabindex="-1" aria-labelledby="reportTitle">
+<div class="reportTop"><p class="marker">Prüfbericht</p><button id="undo" class="reset" hidden>Rückgängig</button></div>
+<h2 id="reportTitle">Zu schnell zum Lesen?</h2>
+<p id="reportMeta">Spurkauz prüft die Zeitangaben und zählt sichtbare Zeichen. Die Ziele sind höchstens zwei Zeilen, 36 Zeichen pro Zeile und 17 Zeichen pro Sekunde.</p>
+<div id="emptyReport"><img src="assets/schnittkontrolle.svg" width="500" height="250" alt=""><p>Keine Datei zur Hand? Teste die drei Untertitel aus dem Gondelclip.</p><button class="exampleRun" id="runSample">Zwei Zeitfehler finden <span aria-hidden="true">→</span></button></div>
+<div class="pager" id="pager" hidden>
+<button id="prev" aria-label="Voriger Hinweis">←</button>
+<label for="which">Hinweis</label><input id="which" type="number" min="1" step="1" value="1" inputmode="numeric"><span id="total"></span>
+<button id="next" aria-label="Nächster Hinweis">→</button>
+</div>
 <p id="found" role="status"></p>
+<div id="inspect" hidden>
+<div class="screen"><div id="clock"></div><div id="subtitle" dir="auto"></div></div>
+<p id="advice"></p>
+<div id="changeBox" hidden><span class="marker" id="changeTitle">Vorschlag</span><div id="change" dir="auto"></div></div>
+<div class="actions"><button class="apply" id="applyChange">Vorschlag übernehmen</button><button class="reset" id="selectCue">Im Text zeigen</button></div>
+</div>
+<div id="saveGroup" hidden><button class="primary" id="download">SRT-Kopie speichern <span aria-hidden="true">↓</span></button><p class="note" id="saveHint">Prüfe die Kopie am Bild und Ton, bevor du sie hochlädst.</p></div>
+<p id="actionNote" role="status"></p>
+</section>
+</div>
+<div class="underDesk"><button class="reset" id="copyLink">Link zur Prüfung kopieren</button><span id="linkStatus" role="status"></span><a class="action continue" href="#install">Ganzen Export in Codex prüfen ↓</a></div>
 <p class="note" id="afterCheck" hidden>Welcher Hinweis hat deinen Schnitt verändert? <a href="https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/issues/new?template=rueckmeldung.md" rel="noreferrer">Öffentlich auf GitHub antworten ↗</a> · Bitte ohne Dateien, Untertitel oder private Angaben.</p></details>
 </section>
 <section class="wrap" id="demo-fallprobe" hidden>
@@ -148,21 +347,21 @@ Wann fuhr die Gondel?</textarea>
 <div class="actions" id="choice"><button class="option">21:14</button><button class="option">21:15</button><button class="option">21:18</button></div>
 <p class="result" id="clue" role="status">Die Abfahrtszeiten im Frachtbuch stimmen.</p></div>
 <figure class="scene"><div class="movie"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="500" height="250" viewBox="0 0 500 250" role="img"><title>Fallprobe</title><rect x="0" y="0" width="500" height="250" rx="0" fill="#A7E4D2"/><circle cx="377" cy="98" r="63" fill="#FFFCF3"/><path fill="#53AA97" d="M0 192 108 78l51 57 37-29 86 82 110-77 108 73v96H0Z"/><path fill="#FFFCF3" d="M74 114l34-36 32 36-32-14-13 18 2-11Z"/><path fill="#226A66" d="M0 150l100 56 33-15 115 56 66-26 60-47 41 13 85-65v150H0Z"/><g stroke="#142438" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-12 -4Q211 58 512 88M-12 5Q211 67 512 97M240 54l12 29-8 12v15" /></g><path fill="#142438" d="M223 47l39 7-2 12-39-7z"/><g stroke="#142438" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M194 113L208 99h72l14 14 8 54-11 30h-94l-11-30Z" fill="#FFBC43"/><path d="M193 158l5-40h92l5 40Z" fill="#FFFCF3"/><path d="M223 118v40m42-40v40M188 168h112"/></g><path fill="#142438" d="M200 177h89l-4 9h-81zm7 20h74v7h-74z"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(0 159) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(26 171) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(52 183) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(78 195) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(104 207) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(130 219) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(326 207) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(357 197) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(388 187) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(419 177) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(450 167) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(481 157) scale(1.7 2.5)"/><path fill="#142438" d="M-2 0 -12 23 -6 21 -20 46 16 46 3 21 9 23Z" transform="translate(512 147) scale(1.7 2.5)"/></svg><span class="corner">FOTO 01</span><span class="stamp">21:17</span></div>
-<figcaption class="notes"><b class="marker">Spur 1 von 4</b>Das Foto zeigt <b>21:17 Uhr</b> auf der Stationsuhr. Sie geht drei Minuten vor. Frühestens eine Minute nach dem Foto konnte der Koffer verladen werden.</figcaption></figure>
+<figcaption class="notes"><b class="marker">Spur 1 von 4</b>Das Foto zeigt <b>21:17 Uhr</b> auf der Stationsuhr. Sie geht drei Minuten vor. Frühestens eine Minute nach dem Foto konnte der Koffer verladen werden.<span class="clock-steps" id="timeline" hidden><span>Stationsuhr<strong>21:17</strong></span><span>Foto<strong>21:14</strong></span><span>Frühestens<strong>21:15</strong></span></span></figcaption></figure>
 </div>
-<div class="foot"><p class="hint">Die weiteren Hinweise findest du im Frachtbuch und in den Aussagen der Kamerafrau.</p><div class="tools"><a class="action" href="elf-sekunden.html">Ganzen Fall spielen →</a><a class="action continue" href="#install">Eigenen Fall bauen ↓</a></div></div>
+<div class="foot"><p class="hint">Die weiteren Hinweise findest du im Frachtbuch und in den Aussagen der Kamerafrau.</p><div class="tools"><button class="reset" data-link="fallprobe">Link kopieren</button><a class="action" href="elf-sekunden.html">Ganzen Fall spielen →</a><a class="action continue" href="#install">Eigenen Fall bauen ↓</a></div></div>
 </section>
 <section class="wrap" id="demo-pruefgespraech" hidden>
 <div class="hero">
 <div class="copydeck">
-<p class="eyebrow">03 &nbsp; / &nbsp; Mündlich üben</p>
+<p class="eyebrow">03 &nbsp; / &nbsp; <span id="round">Mündlich üben · Fall 1/2</span></p>
 <h1>Darf Sam <em>losfahren?</em></h1>
 <p class="lead" id="case">Mitglied Sam steht für eine offizielle Ausstellung im Plan. Die Fahrt soll fünf Stunden dauern. Der Bremsentest ist im Buch bestätigt. Die Leitung wurde nicht gefragt.</p>
 <div class="actions" id="answer"><button class="option" id="yes">Ja</button><button class="option" id="no">Nein</button><button id="vary" class="primary" hidden>Eine Sache ändern →</button></div>
 <p class="result" id="reason" role="status">Begründe deine Antwort laut, bevor du wählst.</p></div>
 <figure class="scene"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="500" height="250" viewBox="0 0 500 250" role="img"><title>Prüfgespräch</title><rect x="0" y="0" width="500" height="250" rx="0" fill="#FFC1A3"/><g transform="rotate(-9 229 144)"><g stroke="#142438" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect fill="#FFBC43" x="116" y="46" width="228" height="184" rx="8"/><rect fill="#FFFCF3" x="130" y="30" width="228" height="184" rx="8"/><path d="M157 65h133M157 89h163M157 113h119M157 156l12 11 20-26M206 156h85M157 184h107"/></g></g><g stroke="#142438" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#142438" d="M289 128c0-41 37-74 90-74s91 33 91 74c0 39-41 70-89 70h-14l-38 20 4-29c-27-13-44-35-44-61Z"/></g><text x="354" y="160" font-family="Georgia, sans-serif" font-weight="700" font-size="91" letter-spacing="-2" fill="#FFBC43">?</text><g stroke="#142438" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M54 102l-8-28M80 99l11-28M31 123 9 106"/></g></svg><figcaption class="notes"><b class="marker">Atelier Nord · erfundene Hausregel</b>Mitglieder dürfen das Lastenrad für vier Stunden leihen. Längere Fahrten brauchen die Zustimmung der Leitung. Bei einer offiziellen Ausstellung genügt stattdessen der Planeintrag. Der Bremsentest muss <b>vor jeder Fahrt im Buch bestätigt</b> sein.</figcaption></figure>
 </div>
-<div class="foot"><p class="hint">Im Lernraum kannst du weitere Fälle üben, Karten anlegen und unsichere Antworten wiederholen.</p><div class="tools"><a class="action" href="lernraum.html">Lernraum öffnen →</a><a class="action continue" href="#install">Mit Codex üben ↓</a></div></div>
+<div class="foot"><p class="hint">Im Lernraum kannst du weitere Fälle üben, Karten anlegen und unsichere Antworten wiederholen.</p><div class="tools"><button class="reset" data-link="pruefgespraech">Link kopieren</button><a class="action" href="lernraum.html">Lernraum öffnen →</a><a class="action continue" href="#install">Mit Codex üben ↓</a></div></div>
 </section>
 <section id="install" tabindex="-1"><div class="wrap inner"><div>
 <p class="marker">Als Plugin für Codex</p>
@@ -176,44 +375,78 @@ Wann fuhr die Gondel?</textarea>
 <p class="ask" id="prompt"></p><p id="confirm" role="status" class="light"></p></div>
 </div></section>
 </main>
-<footer class="wrap"><b>Spurkauz</b><div><a href="index.html">Alle Demos</a><a href="https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/blob/main/HINWEISE.md">Nutzung</a><a href="https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/issues">Feedback auf GitHub ↗</a></div></footer>
+<footer class="wrap"><b>Spurkauz</b><div><a href="index.html">Alle Demos</a><a href="https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/blob/main/HINWEISE.md" rel="noreferrer">Nutzung</a><a href="https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/issues">Feedback auf GitHub ↗</a></div></footer>
 <script>
 "use strict";
-"use strict";
 
-function checkTimes(text, limit, readability=false) {
-  if (limit !== null && (!Number.isSafeInteger(limit) || limit < 1)) return ["Bitte eine positive ganze Laufzeit angeben."];
-  const body = text.replace(/\r\n?/g, "\n").trim();
-  if (!body) return ["Der Untertiteltext fehlt."];
-  if (text.length > 100000) return ["Bitte höchstens 100.000 Zeichen auf einmal prüfen."];
-  const problems = [];
+// Offsets refer to the LF-normalised textarea, including leading blank lines.
+function scanSrt(text, limit, readability = true) {
+  const blocks = [], issues = [];
+  const invalid = error => ({blocks, issues, error});
+  if (limit !== null && (!Number.isSafeInteger(limit) || limit < 1))
+    return invalid("Bitte eine positive ganze Laufzeit angeben.");
+  if (text.length > 100000) return invalid("Bitte höchstens 100.000 Zeichen auf einmal prüfen.");
+  const source = text.replace(/\r\n?/g, "\n");
+  if (!source.trim()) return invalid("Der Untertiteltext fehlt.");
+  if (source.includes("\0")) return invalid("Der Text enthält ein ungültiges Nullzeichen. Bitte als UTF-8 einfügen.");
   const stamp = "(\\d{2,3}):([0-5]\\d):([0-5]\\d),(\\d{3})";
   const pair = new RegExp("^" + stamp + "[ \\t]+-->[ \\t]+" + stamp + "$");
-  const time = (m, i) => (+m[i] * 3600 + +m[i+1] * 60 + +m[i+2]) * 1000 + +m[i+3];
-  let prev = 0;
-  body.split(/\n[ \t]*\n(?:[ \t]*\n)*/).forEach((part, i) => {
+  const millis = (m, i) => (+m[i]*3600 + +m[i+1]*60 + +m[i+2])*1000 + +m[i+3];
+  let prev = 0, prior = null, offset = source.length - source.trimStart().length;
+  const body = source.trim();
+  const separator = /\n[ \t]*\n(?:[ \t]*\n)*/g;
+  let from = 0;
+  while (from < body.length) {
+    const gap = separator.exec(body);
+    const part = body.slice(from, gap ? gap.index : body.length);
     const lines = part.split("\n");
-    const start = "Block " + (i + 1) + " – ";
-    if (lines[0].trim() !== String(i + 1)) problems.push(start + "Nummerierung prüfen.");
+    const start = offset + from;
+    from = gap ? separator.lastIndex : body.length;
+    const block = {index:blocks.length, start, end:start + part.length, lines, prior, prev};
+    blocks.push(block);
+    const flag = (kind, message) => issues.push({index:block.index, kind, message});
+    if (lines[0].trim() !== String(block.index+1)) flag("number","Nummerierung prüfen.");
     const m = (lines[1] || "").trim().match(pair);
-    if (!m) { problems.push(start+"Zeitangabe fehlt oder ist ungültig."); return; }
-    const a = time(m,1), b = time(m,5);
-    const visible=lines.slice(2).map(l=>l.replace(/<\/?(?:i|b|u|font)(?:\s+[^>]*)?>/gi,"").trim().normalize("NFC")).filter(Boolean);
-    if (!visible.length) problems.push(start + "Text fehlt.");
-    if (lines.slice(2).some(x => x.includes("-->"))) problems.push(start + "Vor der nächsten Zeitangabe fehlt eventuell eine Leerzeile.");
-    if (a >= b) problems.push(start + "Ende liegt nicht nach dem Start.");
-    if (a < prev) problems.push(start + "Überschneidung oder falsche Reihenfolge (" + (prev-a) + " ms).");
-    if (limit !== null && b > limit) problems.push(start + "Endet " + (b-limit) + " ms nach dem Video.");
-    if(readability){
-      if(visible.length>2) problems.push(start+visible.length+" Zeilen. Auf zwei Zeilen kürzen oder teilen.");
-      const max=Math.max(0,...visible.map(l=>[...l].length));
-      if(max>36) problems.push(start+"Längste Zeile hat "+max+" Zeichen. Ziel höchstens 36.");
-      const cps=[...visible.join(" ")].length*1000/(b-a);
-      if(b>a&&cps>17) problems.push(start+cps.toFixed(1).replace(".",",")+" Zeichen/s. Text kürzen oder länger zeigen (Ziel 17).");
+    if (!m) {
+      flag("stamp","Zeitangabe fehlt oder ist ungültig.");
+      continue;
     }
-    prev = Math.max(prev,b);
-  });
-  return problems;
+    const a = millis(m,1), b = millis(m,5);
+    const visible = lines.slice(2)
+      .map(l => l.replace(/<\/?(?:i|b|u|font)(?:\s+[^>]*)?>/gi,"").trim().normalize("NFC"))
+      .filter(Boolean);
+    const count = [...visible.join(" ")].length;
+    Object.assign(block, {a, b, count, visible});
+    if (!visible.length) flag("empty","Text fehlt.");
+    if (lines.slice(2).some(x => x.includes("-->"))) flag("gap","Vor der nächsten Zeitangabe fehlt eventuell eine Leerzeile.");
+    if (a >= b) flag("order","Ende liegt nicht nach dem Start.");
+    if (a < prev) {
+      if (a < blocks[prior].a || b <= a) flag("sequence","Falsche Reihenfolge der Zeitangaben.");
+      else flag("overlap","Überschneidung mit Block " + (prior+1) + " (" + (Math.min(prev,b)-a) + " ms).");
+    }
+    if (limit !== null && b > limit) flag("late","Endet " + (b-limit) + " ms nach dem Video.");
+    if (readability) {
+      if (visible.length>2) flag("rows",visible.length+" Zeilen. Auf zwei Zeilen kürzen oder teilen.");
+      const max = visible.reduce((n,l) => Math.max(n,[...l].length), 0);
+      if (max>36) flag("long","Längste Zeile hat "+max+" Zeichen. Ziel höchstens 36.");
+      if (b>a && count*1000>17*(b-a)) {
+        const rate = count*1000/(b-a);
+        const speed = rate<17.05 ? "Knapp über 17" : rate.toFixed(1).replace(".",",");
+        flag("fast",speed+" Zeichen/s. Text kürzen oder länger zeigen (Ziel 17).");
+      }
+    }
+    if (b>a && b>prev) {prev=b; prior=block.index}
+  }
+  return {blocks, issues, limit, source, error:null};
+}
+
+function issueText(issue) {
+  return "Block " + (issue.index+1) + " – " + issue.message;
+}
+
+function checkTimes(text, limit, readability=false) {
+  const report = scanSrt(text, limit, readability);
+  return report.error ? [report.error] : report.issues.map(issueText);
 }
 const $=id=>document.getElementById(id);
 const app={
@@ -224,7 +457,8 @@ const app={
 let current='';
 function setTab(){
  const val=location.hash.slice(1);
- if(val==='install'&&current)return;
+ if((val==='install'||val==='proben')&&current)return;
+ stopPreview();
  current=Object.hasOwn(app,val)?val:'schnittkontrolle';
  for(const key of Object.keys(app)) $('demo-'+key).hidden=key!==current;
  for(const a of document.querySelectorAll('.links a')){
@@ -241,7 +475,14 @@ function setTab(){
  if(val==='srt')openCheck();
  else if(val!=='install')window.scrollTo(0,0);
 }
+// Route directly to the chosen exercise on refresh instead of the previous report.
+if(window.history && 'scrollRestoration' in window.history)window.history.scrollRestoration='manual';
 window.addEventListener('hashchange',setTab);
+window.addEventListener('pageshow',e=>{
+ if(e.persisted)return;
+ if(location.hash==='#srt')openCheck();
+ else if(!location.hash||Object.hasOwn(app,location.hash.slice(1)))window.scrollTo(0,0);
+});
 for(const link of document.querySelectorAll('.continue')){
  link.addEventListener('click',e=>{e.preventDefault();$('install').focus({preventScroll:true});$('install').scrollIntoView()});
 }
@@ -250,10 +491,17 @@ for(const button of document.querySelectorAll('[data-copy]'))button.onclick=asyn
  try{await navigator.clipboard.writeText(node.textContent);status.textContent=button.dataset.copy==='slug'?'Quelle kopiert.':button.dataset.copy==='prompt'?'Text für den Chat kopiert.':'Beide Terminalbefehle kopiert.'}
  catch{window.getSelection().selectAllChildren(node);status.textContent='Der Text ist markiert. Du kannst ihn jetzt kopieren.'}
 };
+for(const b of document.querySelectorAll('[data-link]'))b.onclick=async()=>{
+ const url='https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/'+b.dataset.link+'/';
+ try{await navigator.clipboard.writeText(url);b.textContent='Link kopiert'}
+ catch{b.textContent=url;window.getSelection().selectAllChildren(b)}
+};
 const intro=$('message').textContent;
 const fmt=x=>x.toFixed(1).replace('.',',');
 let stage=0;
 function preview(){
+ stopPreview();
+ $('more').hidden=stage>0;
  const text=stage?'Die Uhr am Bahnsteig\ngeht drei Minuten vor.':'Die Uhr am Bahnsteig geht drei Minuten vor.';
  const duration=stage===2?2600:2000;
  const findings=checkTimes('1\n00:00:00,000 --> 00:00:02,'+(stage===2?'600':'000')+'\n'+text,duration,true);
@@ -271,79 +519,362 @@ function preview(){
  $('again').hidden=stage===0;
  $('split').textContent=['Zeile teilen ↵','0,6 Sekunden länger zeigen','Eigene SRT testen ↓'][stage];
 }
+let timer=null, finished=false;
+function stopPreview(){
+  if(timer===null&&!finished)return;
+  clearTimeout(timer);
+  timer=null;finished=false;
+  $('bar').classList.remove('playing');
+  $('play').setAttribute('aria-pressed','false');
+  $('play').setAttribute('aria-label','Lesetest starten');
+  $('play').textContent='Lesetest';
+  $('line').classList.remove('finished');
+  $('line').textContent=stage?'Die Uhr am Bahnsteig\ngeht drei Minuten vor.':'Die Uhr am Bahnsteig geht drei Minuten vor.';
+}
+$('play').onclick=()=>{
+  if(timer!==null){stopPreview();return}
+  stopPreview();
+  $('play').setAttribute('aria-pressed','true');
+  $('play').setAttribute('aria-label','Lesetest stoppen');
+  $('play').textContent='Stopp';
+  $('bar').classList.add('playing');
+  timer=setTimeout(()=>{
+    timer=null;finished=true;
+    $('bar').classList.remove('playing');
+    $('play').setAttribute('aria-pressed','false');
+    $('play').setAttribute('aria-label','Lesetest wiederholen');
+    $('play').textContent='Noch einmal';
+    $('line').classList.add('finished');
+    $('line').textContent='Zeit vorbei. Alles gelesen?';
+  },stage===2?2600:2000);
+};
+
+// Build an optional edit for a single finding. Do not silently retime another cue.
+function timecode(ms) {
+  const part=n=>String(Math.floor(n)).padStart(2,"0");
+  return part(ms/3600000)+":"+part(ms/60000%60)+":"+part(ms/1000%60)+","+String(ms%1000).padStart(3,"0");
+}
+function splitPlainLine(line) {
+  // Avoid splitting tags, runs of spaces, long words or emoji sequences.
+  if (!line || line.trim()!==line || /[<>{}]|\s\s|[^\S ]/.test(line)) return null;
+  const chars=Array.from(line.normalize("NFC"));
+  if (chars.length<=36 || chars.length>73 || line!==chars.join("")) return null;
+  let best=-1;
+  for(let i=1;i<chars.length-1;i++){
+    if(chars[i]!==" " || i>36 || chars.length-i-1>36)continue;
+    if(best<0 || Math.abs(2*i+1-chars.length)<Math.abs(2*best+1-chars.length))best=i;
+  }
+  if(best<0)return null;
+  chars[best]="\n";
+  return chars.join("");
+}
+function proposeEdit(report, issue) {
+  const {blocks,limit,source}=report;
+  const cue=blocks[issue.index], lines=cue.lines;
+  const manual = advice => ({advice});
+  const edit = (start,before,after,title,advice) =>
+    ({start,before,after,title,advice,output:source.slice(0,start)+after+source.slice(start+before.length)});
+  const help={
+    number:"Prüfe die Nummern vor und nach diesem Block. Die Reihe beginnt mit 1.",
+    stamp:"Erwarte Stunden, Minuten, Sekunden und Millisekunden. Beispiel 00:00:01,000 --> 00:00:03,000.",
+    empty:"Hör dir die Stelle an und ergänze den gesprochenen Text. Leere Formatierungen zählen nicht.",
+    gap:"Trenne zwei Untertitel mit einer leeren Zeile. Kontrolliere danach die Nummern.",
+    order:"Gleiche Anfang und Ende mit dem Ton ab. Das Ende muss später liegen.",
+    sequence:"Sortiere die Blöcke nach dem tatsächlichen Einsatz und prüfe die Nummern.",
+    rows:"Verteile den Text auf zwei Zeilen oder trenne die Aussage in zwei Untertitel.",
+    long:"Teile den Satz an einer natürlichen Pause. Lass Wörter und Formatierungen zusammen.",
+    overlap:"Hör nach, wann der erste Satz endet. Verschiebe oder kürze die Einblendung von Hand.",
+    late:"Diese Stelle liegt zu weit hinten. Prüfe den Schnitt und die eingegebene Laufzeit."
+  };
+  if (lines.slice(2).some(line=>line.includes("-->"))) return manual(help.gap);
+  if (issue.kind==="long" && lines.length===3) {
+    const after=splitPlainLine(lines[2]);
+    if (after) return edit(cue.end-lines[2].length,lines[2],after,"Neuer Umbruch",
+      "Die Wörter und das Lesetempo bleiben gleich. Lies beide Zeilen zusammen.");
+  }
+  if (["number","stamp","empty","gap","order","sequence","rows","long"].includes(issue.kind))
+    return manual(help[issue.kind]);
+  const {a,b,count}=cue;
+  if (!(b>a) || !count) return manual(help[issue.kind] || "Prüfe zuerst Text und Zeitangaben.");
+  const minTime=Math.ceil(count*1000/17);
+  let start=a, end=b, advice;
+  if (issue.kind==="overlap"){
+    start=cue.prev;
+    if (start>=end || end-start<minTime || (limit!==null && end>limit))return manual(help.overlap);
+    advice="Später einblenden, sobald der vorherige Untertitel endet. Prüfe, ob das noch zum Ton passt.";
+  }else if (issue.kind==="late"){
+    end=limit;
+    if(end<=start || end-start<minTime || start<cue.prev)return manual(help.late);
+    advice="Die Einblendung am Videoende abschließen. Prüfe vorher die angegebene Videolänge.";
+  }else if (issue.kind==="fast"){
+    end=a+minTime;
+    const hint="Für 17 Zeichen/s fehlen "+(end-b)+" ms. ";
+    if (start<cue.prev || end>=3600000000 || (limit!==null && end>limit))
+      return manual(hint+"Prüfe die Zeiten oder kürze den Satz.");
+    if (blocks.length===cue.index+1 && limit===null)
+      return manual(hint+"Gib die Videolänge an oder kürze den Text.");
+    for(let i=cue.index+1;i<blocks.length;i++){
+      const n=blocks[i];
+      if(!(n.a>=end && n.b>n.a))return manual(hint+"Vor der nächsten Einblendung ist dafür kein sicherer Platz. Kürze den Text oder prüfe die Zeiten.");
+    }
+    advice=hint+"Prüfe die längere Einblendung am Ton.";
+  }else return manual("Prüfe die Stelle im Video.");
+  const before=lines[1];
+  const after=start!==a
+      ? before.replace(/\d{2,3}:\d\d:\d\d,\d{3}/,timecode(start))
+      : before.replace(/\d{2,3}:\d\d:\d\d,\d{3}(?=\s*$)/,timecode(end));
+  if(before===after || source.length+after.length-before.length>100000)return manual(advice);
+  return edit(cue.start+lines[0].length+1,before,after,"Neue Einblendzeit",advice);
+}
+
+function asSrtCopy(value, format) {
+  const content=value.replace(/\r\n?/g,"\n").replace(/\n/g,format.eol);
+  return (format.bom?"\uFEFF":"")+content;
+}
 const text=$('srtText'), duration=$('length'), picker=$('localSrt');
-const sample=text.defaultValue;
-let own=null, loading=0, demoLength=true;
+const sample=text.defaultValue, emptyTitle=$('reportTitle').textContent, emptyMeta=$('reportMeta').textContent;
+const plainFormat=()=>({eol:"\n",bom:false});
+let own=null, loading=0, demoLength=true, report=null, at=0, proposal=null, changes=[];
+let sourceName="Beispiel", format=plainFormat();
+function sourceState(){
+  return {value:text.value, length:duration.value, demoLength, sourceName, format, changes};
+}
+function loadState(state){
+  text.value=state.value;
+  duration.value=state.length;
+  ({demoLength,sourceName,format,changes}=state);
+  $('sourceName').textContent=sourceName;
+}
 function resetResult(){
- loading++;
- $('found').textContent='';
- $('afterCheck').hidden=true;
- picker.value='';
+  loading++;
+  report=proposal=null;
+  $('found').textContent='';
+  $('reportTitle').textContent=emptyTitle;
+  $('reportMeta').textContent=emptyMeta;
+  $('emptyReport').hidden=false;
+  for(const key of ['pager','inspect','saveGroup','afterCheck','undo','fileError'])$(key).hidden=true;
+  for(const key of ['actionNote','fileError','subtitle','clock','change','advice'])$(key).textContent='';
+  picker.value='';
 }
 function openCheck(){
- $('own').open=true;
- $('own').scrollIntoView({block:'start'});
+  $('own').open=true;
+  $('srt').focus?.({preventScroll:true});
+  $('own').scrollIntoView({block:'start'});
 }
 $('split').onclick=()=>{if(stage===2){openCheck();return}stage++;preview()};
 $('again').onclick=()=>{stage=0;preview();$('split').focus()};
 $('more').onclick=openCheck;
-function checkInput(){
- resetResult();
- const limit=duration.value==='' && !duration.validity.badInput ? null : duration.valueAsNumber;
- const errors=checkTimes(text.value,limit,true);
- const ok='Keine Auffälligkeit bei Zeiten und Lesbarkeit nach diesen Zielen. Prüfe noch den Wortlaut und die Synchronität.';
- $('found').textContent=(errors.slice(0,25).join('\n')+(errors.length>25?'\nWeitere Hinweise: '+(errors.length-25):'')||ok)
-   +(limit===null?'\nKein Vergleich mit dem Videoende.':'');
- $('afterCheck').hidden=!text.value.trim()||text.value===sample||!text.value.includes('-->');
- $('found').scrollIntoView({block:'nearest'});
+function paintIssue(num){
+  const n=report.issues.length;
+  at=Math.max(0,Math.min(num,n-1));
+  const issue=report.issues[at], block=report.blocks[issue.index];
+  proposal=proposeEdit(report,issue);
+  $('which').value=String(at+1);
+  $('which').max=String(n);
+  $('total').textContent='von '+n;
+  $('prev').disabled=at===0;
+  $('next').disabled=at===n-1;
+  $('found').textContent=issueText(issue)+(report.limit===null?'\nKein Vergleich mit dem Videoende.':'');
+  $('clock').textContent=block.a===undefined?'Zeitangaben prüfen':timecode(block.a)+' → '+timecode(block.b);
+  const excerpt=block.visible?block.visible.join('\n'):block.lines.slice(0,3).join('\n');
+  $('subtitle').textContent=excerpt.length>260?Array.from(excerpt).slice(0,255).join('')+'…':excerpt || 'Kein sichtbarer Text';
+  $('advice').textContent=proposal.advice;
+  $('changeBox').hidden=$('applyChange').hidden=!proposal.output;
+  $('changeTitle').textContent=proposal.title || '';
+  $('change').textContent=proposal.after || '';
 }
-$('test').onclick=checkInput;
+function visit(num){
+  if(!report || !report.issues.length)return;
+  paintIssue(num);
+  $('actionNote').textContent='';
+}
+$('prev').onclick=()=>visit(at-1);
+$('next').onclick=()=>visit(at+1);
+$('which').onchange=()=>{
+  const number=Number($('which').value);
+  visit(Number.isInteger(number)&&number>0?number-1:at);
+};
+$('which').onkeydown=event=>{
+  if(event.key==='Enter'){event.preventDefault();$('which').onchange()}
+};
+function showReport(){
+  const desktop=window.matchMedia?.('(min-width:811px)').matches;
+  if(desktop && $('report').offsetHeight+120<window.innerHeight) $('own').scrollIntoView({block:'start'});
+  else $('report').scrollIntoView({block:desktop?'nearest':'start'});
+  $('report').focus?.({preventScroll:true});
+}
+function checkInput(preferredBlock,feedback){
+  resetResult();
+  $('emptyReport').hidden=true;
+  const limit=duration.value==='' && !duration.validity.badInput ? null : duration.valueAsNumber;
+  const r=scanSrt(text.value,limit);
+  report=r;
+  $('undo').hidden=changes.length===0;
+  if(r.error){
+    $('reportTitle').textContent='Eingabe prüfen';
+    $('reportMeta').textContent='';
+    $('found').textContent=r.error;
+    showReport();
+    return;
+  }
+  const count=r.blocks.length, n=r.issues.length;
+  const affected=new Set(r.issues.map(x=>x.index)).size;
+  $('reportTitle').textContent=n?(n===1?'Ein Hinweis':n+' Hinweise'):'Prüfung bestanden';
+  $('reportMeta').textContent=(count===1?'1 Block':count+' Blöcke')+' geprüft'+
+    (n?' · '+affected+' betroffen':'')+(sourceName?' · '+sourceName:'');
+  $('pager').hidden=n<2;
+  $('inspect').hidden=!n;
+  if(n){
+    // After an edit, keep looking at this block or the next one.
+    const index=r.issues.findIndex(x=>x.index>=preferredBlock);
+    paintIssue(index<0?0:index);
+  }else{
+    $('found').textContent='Keine Auffälligkeit bei Zeiten und Lesbarkeit nach diesen Zielen.'+
+      (limit===null?'\nKein Vergleich mit dem Videoende.':'');
+  }
+  const onlyReading=n && r.issues.every(x=>['long','rows','fast'].includes(x.kind));
+  $('saveGroup').hidden=!!n&&!onlyReading;
+  $('saveHint').textContent=onlyReading?'Die Zeiten passen. Es gibt noch Hinweise zur Lesbarkeit.':'Vor dem Veröffentlichen Wortlaut und Synchronität am Video prüfen.';
+  $('afterCheck').hidden=sourceName==='Beispiel'||!text.value.includes('-->');
+  $('actionNote').textContent=feedback||'';
+  showReport();
+}
+$('test').onclick=()=>checkInput(0);
+$('selectCue').onclick=()=>{
+  if(!report || report.source!==text.value)return;
+  const cue=report.blocks[report.issues[at].index];
+  text.focus({preventScroll:true});
+  text.setSelectionRange(cue.start,cue.end,'backward');
+  // Locate the selection even after hundreds of cues in a wrapping textarea.
+  const before=text.value.slice(0,cue.start);
+  const measure=text.cloneNode(false);
+  measure.removeAttribute('id');
+  measure.setAttribute('aria-hidden','true');
+  measure.tabIndex=-1;
+  measure.className='measure';
+  measure.value=before;
+  text.parentNode.insertBefore(measure,text);
+  const offset=measure.scrollHeight-parseFloat(getComputedStyle(measure).lineHeight)-24;
+  measure.remove();
+  text.scrollTop=Math.max(0,offset);
+  text.scrollIntoView({block:'center'});
+};
+$('applyChange').onclick=()=>{
+  if(!report || report.source!==text.value || !proposal?.output)return;
+  const index=report.issues[at].index;
+  changes.push({old:text.value,index});
+  if(changes.length>20)changes.shift();
+  text.value=proposal.output;
+  checkInput(index,'Block '+(index+1)+' geändert und erneut geprüft.');
+};
+$('undo').onclick=()=>{
+  const last=changes.pop();
+  if(!last)return;
+  text.value=last.old;
+  checkInput(last.index,'Letzte Änderung zurückgenommen.');
+};
+$('download').onclick=()=>{
+  if(!report || report.source!==text.value || $('saveGroup').hidden)return;
+  const data=asSrtCopy(text.value,format);
+  const href=URL.createObjectURL(new Blob([data],{type:'application/x-subrip'}));
+  const link=document.createElement('a');
+  link.href=href;
+  link.download='Spurkauz-Kopie.srt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),30000);
+  $('actionNote').textContent='Kopie als „Spurkauz-Kopie.srt“ angefordert. Das Original bleibt unverändert.';
+};
 duration.oninput=()=>{demoLength=false;resetResult()};
 text.oninput=()=>{
- if(demoLength && text.value!==sample){duration.value='';demoLength=false}
- resetResult();
+  if(demoLength && text.value!==sample){duration.value='';demoLength=false}
+  if(!text.value.trim() || sourceName==='Beispiel'){
+    sourceName='';format=plainFormat();$('sourceName').textContent='';
+  }
+  changes=[];
+  resetResult();
 };
-picker.onchange=async()=>{
- const file=picker.files[0];
- if(!file)return;
- resetResult();
- const ticket=loading;
- if(!/\.srt$/i.test(file.name)){ $('found').textContent='Bitte eine Datei mit der Endung .srt wählen.';return }
- const tooLong='Datei zu groß. Bitte höchstens 100.000 Zeichen auf einmal prüfen.';
- if(file.size>400003){ $('found').textContent=tooLong;return }
- let value;
- try{
-   value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
- }catch{
-   if(ticket===loading)$('found').textContent='Bitte die Datei als UTF-8 speichern und erneut wählen.';
-   return;
- }
- if(ticket!==loading)return;
- if(value.length>100000){$('found').textContent=tooLong;return}
- if(!value.trim()||value.includes('\0')){$('found').textContent='Bitte eine SRT-Datei mit Text in UTF-8 wählen.';return}
- text.value=value;
- duration.value='';
- demoLength=false;
- own=null;
- $('example').textContent='Beispiel laden';
- checkInput();
+function invalidFile(message){
+  $('actionNote').textContent='';
+  $('fileError').textContent=message;
+  $('fileError').hidden=false;
+  $('found').textContent=message;
+  $('reportTitle').textContent='Keine Datei übernommen';
+  $('reportMeta').textContent='Deine bisherige Eingabe bleibt erhalten.';
+  $('undo').hidden=changes.length===0;
+  $('emptyReport').hidden=true;
+  $('fileError').scrollIntoView({block:'nearest'});
+}
+async function loadFile(file){
+  if(!file)return;
+  resetResult();
+  $('actionNote').textContent='Datei wird gelesen …';
+  const ticket=loading;
+  if(!/\.srt$/i.test(file.name)){invalidFile('Bitte eine Datei mit der Endung .srt wählen.');return}
+  const tooLong='Datei zu groß. Bitte höchstens 100.000 Zeichen auf einmal prüfen.';
+  if(file.size>400003){invalidFile(tooLong);return}
+  let value,bom;
+  try{
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    bom=bytes[0]===239 && bytes[1]===187 && bytes[2]===191;
+    value=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  }catch{
+    if(ticket===loading)invalidFile('Bitte die Datei als UTF-8 speichern und erneut wählen.');
+    return;
+  }
+  if(ticket!==loading)return;
+  if(value.length>100000){invalidFile(tooLong);return}
+  if(!value.trim()||value.includes('\0')){invalidFile('Bitte eine SRT-Datei mit Text in UTF-8 wählen.');return}
+  const eol=value.match(/\r\n?|\n/)?.[0] || '\n';
+  loadState({value:value.replace(/\r\n?/g,'\n'),length:'',demoLength:false,sourceName:file.name,format:{eol,bom},changes:[]});
+  own=null;
+  $('example').textContent='Beispiel prüfen';
+  checkInput(0);
+}
+picker.onchange=()=>loadFile(picker.files[0]);
+const drop=$('dropbox');
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{
+  e.preventDefault();
+  drop.classList.remove('over');
+  const files=e.dataTransfer.files;
+  if(files.length===1)return loadFile(files[0]);
+  resetResult();
+  invalidFile('Bitte genau eine SRT-Datei ablegen.');
 };
-$('example').onclick=()=>{
- if(own&&text.value===sample&&duration.value==='5000'){
-   [text.value,duration.value,demoLength]=own;own=null;$('example').textContent='Beispiel laden';
- }else{
-   if(text.value!==sample||duration.value!=='5000'){own=[text.value,duration.value,demoLength];$('example').textContent='Eigene Eingabe zurückholen'}
-   text.value=sample;duration.value='5000';demoLength=true;
- }
- resetResult();
+function loadExample(){
+  if(own){
+    loadState(own);
+    own=null;
+    $('example').textContent='Beispiel prüfen';
+    if(text.value.trim())checkInput(0,'Eigene Eingabe wiederhergestellt.');
+    else resetResult();
+    return;
+  }
+  if(sourceName!=='Beispiel' && (text.value || duration.value)){
+    own=sourceState();
+    $('example').textContent='Eigene Eingabe zurückholen';
+  }
+  loadState({value:sample,length:'5000',demoLength:true,sourceName:'Beispiel',format:plainFormat(),changes:[]});
+  checkInput(0);
+}
+$('runSample').onclick=$('example').onclick=loadExample;
+$('copyLink').onclick=async()=>{
+  const url='https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/srt/';
+  try{await navigator.clipboard.writeText(url);$('linkStatus').textContent='Nur der Link wurde kopiert.'}
+  catch{$('linkStatus').textContent=url}
 };
-if(location.hash==='#srt'){text.value='';duration.value='';demoLength=false}
+loadState({value:'',length:'',demoLength:false,sourceName:'',format:plainFormat(),changes:[]});
 setTab();
 const choices=[...$('choice').querySelectorAll('button')];
 choices.forEach((b,i)=>b.onclick=()=>{
  choices.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
  $('clue').textContent=['Noch zu früh. Um 21:14 Uhr stand der Koffer noch am Bahnsteig. Ab wann durfte er in die Gondel?','Richtig. 21:17 minus drei Minuten ergibt 21:14. Ab 21:15 bleiben fünf mögliche Gondeln. Welche davon trägt den Koffer?','21:18 ist möglich. Aber welche Abfahrt wäre die früheste? Zieh zuerst die drei Minuten ab.'][i];
  $('clue').classList.toggle('good',i===1);
+ $('timeline').hidden=i!==1;
+ for(const c of choices){c.classList.toggle('right',c===b&&i===1);c.classList.toggle('wrong',c===b&&i!==1)}
 });
 const base=$('case').textContent, ask=$('reason').textContent;
 let second=false;
@@ -351,13 +882,20 @@ for(const btn of [$('yes'),$('no')])btn.onclick=()=>{
  const correct=(btn===$('yes'))!==second;
  const reason=second?'Der Planeintrag ersetzt nur die Zustimmung. Ohne den Eintrag zum Bremsentest muss das Rad stehen bleiben.':'Der Planeintrag ersetzt die Zustimmung. Der Bremsentest ist im Buch bestätigt. Sam darf fahren.';
  for(const b of [$('yes'),$('no')])b.setAttribute('aria-pressed',String(b===btn));
+ for(const b of [$('yes'),$('no')]){b.classList.toggle('right',b===btn&&correct);b.classList.toggle('wrong',b===btn&&!correct)}
  $('reason').classList.toggle('good',correct);
  $('reason').textContent=(correct?'Richtig. ':'Schau noch einmal hin. ')+reason;
  $('vary').hidden=false;
 };
 $('vary').onclick=()=>{
  second=!second;
- $('case').textContent=second?base.replace('Der Bremsentest ist im Buch bestätigt.','Der Bremsentest wurde gemacht, im Buch fehlt aber die Bestätigung.'):base;
+ $('round').textContent=second?'Mündlich üben · Fall 2/2':'Mündlich üben · Fall 1/2';
+ if(second){
+   const parts=base.split('Der Bremsentest ist im Buch bestätigt.');
+   const difference=document.createElement('mark');
+   difference.textContent='Der Bremsentest wurde gemacht, im Buch fehlt aber die Bestätigung.';
+   $('case').replaceChildren(parts[0],difference,parts[1]);
+ }else $('case').textContent=base;
  $('reason').textContent=ask;
  $('reason').classList.remove('good');
  for(const b of [$('yes'),$('no')])b.removeAttribute('aria-pressed');

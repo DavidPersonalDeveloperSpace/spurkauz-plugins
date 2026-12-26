@@ -37,7 +37,11 @@ def allowed():
              "docs/faehre.html", "docs/schliessfach.html", "docs/bericht.html", "docs/lernraum.html"}
     for asset in ("banner.png", "kauz.svg", "studio.css", "studio.js"):
         files.add("docs/assets/" + asset)
+    files.add("docs/assets/spurkauz-social.png")
+    for route in ("srt", "fallprobe", "pruefgespraech"):
+        files.add("docs/" + route + "/index.html")
     for name in EXTRAS:
+        files.add("docs/assets/" + name + "-social.png")
         files.add("docs/assets/" + name + ".svg")
         common = {"plugin.json", "README.md", "LICENSE", "HINWEISE.md", "assets/banner.png",
                   "assets/icon.png", "skills/" + name + "/SKILL.md",

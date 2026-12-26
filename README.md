@@ -4,13 +4,15 @@
 
 Prüfe Untertitel vor dem Export, teste die Lösung eines Krimis oder übe für eine mündliche Prüfung. Alle drei Werkzeuge lassen sich im Browser ausprobieren und einzeln in Codex installieren.
 
-**[Eigene SRT-Datei prüfen](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html#srt)** · Datei auswählen oder Text einfügen. Der Browser meldet Überschneidungen, fehlenden Text und Stellen mit hohem Lesetempo. Die Datei bleibt auf deinem Gerät.
+**[Eigene SRT prüfen und korrigieren](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/srt/)** · Wähle eine Datei aus oder füge Text ein. Gehe zum betroffenen Untertitel, prüfe den Vorschlag und speichere eine separate Kopie. Die Datei bleibt auf deinem Gerät.
+
+Ohne Datei ausprobieren? Wähle **Beispiel prüfen**. Ein Untertitel beginnt 200 ms zu früh, der letzte endet 600 ms nach dem Video. Übernimm die Vorschläge einzeln und prüfe das Ergebnis. Die letzten 20 übernommenen Vorschläge kannst du schrittweise zurücknehmen, bis du den Text selbst bearbeitest.
 
 [English guide](README.en.md) · [Aktuelle Downloads](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/releases/latest) · [Fehler melden](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/issues/new?template=fehler.md)
 
 **Direkt im Browser ausprobieren** · Ohne Installation und ohne Codex
 
-[Untertitel testen](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html#schnittkontrolle) · [Einen Fall lösen](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html#fallprobe) · [Eine mündliche Prüfung üben](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html#pruefgespraech)
+[Untertitel testen](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html#schnittkontrolle) · [Einen Fall lösen](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/fallprobe/) · [Eine mündliche Prüfung üben](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/pruefgespraech/)
 
 **Offline ausprobieren** · Über **Code → Download ZIP** den Projektordner herunterladen, entpacken und [docs/index.html](docs/index.html) im Browser öffnen. Auf GitHub zeigt der Dateilink den Quelltext.
 

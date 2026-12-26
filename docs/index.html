@@ -3,35 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Drei deutschsprachige Codex-Plugins für Kurzkrimis, Videoexporte und mündliche Prüfungen. Demos zum Ausprobieren.">
+<meta name="description" content="SRT-Untertitel prüfen und korrigieren, einen Kurzkrimi lösen oder eine mündliche Prüfung üben. Kostenlos im Browser und als Codex-Plugins.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; img-src 'self' file:; style-src 'self' file:; form-action 'none'; base-uri 'none'">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Spurkauz">
+<meta property="og:title" content="Spurkauz · Was hast du übersehen?">
+<meta property="og:description" content="Drei kostenlose Werkzeuge für Untertitel, Rätsel und mündliche Prüfungen. Im Browser und als Codex-Plugins.">
+<meta property="og:url" content="https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/">
+<meta property="og:image" content="https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/assets/spurkauz-social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Spurkauz · Was hast du übersehen?">
+<meta name="twitter:card" content="summary_large_image">
 <title>Spurkauz · Drei Plugins zum Ausprobieren</title>
 <link rel="icon" href="assets/kauz.svg">
 <link rel="stylesheet" href="assets/studio.css">
 <script defer src="assets/studio.js"></script>
 </head>
 <body>
+<a class="skip" href="#werkzeuge">Zu den Werkzeugen</a>
 <header><div class="wrap bar"><a class="brand" href="./index.html"><img src="assets/kauz.svg" width="48" height="48" alt="">Spurkauz</a><a href="#install" class="install">Plugins installieren <span aria-hidden="true">↓</span></a></div></header>
 <main class="wrap">
 <section class="intro">
-<p class="marker">Spielen &nbsp; / &nbsp; Schneiden &nbsp; / &nbsp; Lernen</p>
+<p class="marker">Schneiden &nbsp; / &nbsp; Spielen &nbsp; / &nbsp; Lernen</p>
 <h1>Was hast du <em>übersehen?</em></h1>
-<p>Drei Werkzeuge für Codex. Spiele einen Krimi, <a href="start.html#schnittkontrolle">prüfe einen Untertitel</a> oder übe für deine nächste mündliche Prüfung.</p>
+<p>Drei kostenlose Werkzeuge für Untertitel, Krimis und Prüfungen. Im Browser oder in Codex.</p>
 </section>
-<section class="grid" aria-label="Die drei Plugins">
-<article>
-<img src="assets/fallprobe.svg" alt="Eine Gondel über dem Bergwald" width="500" height="250">
-<div class="body">
-<span class="marker">01 &nbsp; · &nbsp; Krimi</span><h2>Fallprobe</h2>
-<p>Welche Gondel birgt das Original? Beginne mit „Elf Sekunden“ oder wähle eine schwierigere Spur.</p>
-<a class="primary" href="elf-sekunden.html">Elf Sekunden spielen <span aria-hidden="true">→</span></a><div class="more"><a href="faehre.html">Mittel · Die letzte Fähre</a><a href="schliessfach.html">Schwer · Postlagernd</a></div>
-</div></article>
+<section id="werkzeuge" class="grid" aria-label="Die drei Plugins">
 <article>
 <img src="assets/schnittkontrolle.svg" width="500" height="250" alt="Ein Filmstreifen mit einer gelben Zeitmarke">
 <div class="body">
-<span class="marker">02 &nbsp; · &nbsp; Video</span><h2>Schnittkontrolle</h2>
-<p>Die letzte Zeile ragt über das Video hinaus. Entdeckst du den zweiten Fehler? Prüfe auch das Lesetempo.</p>
-<button class="primary" data-open="captions">Untertitel testen <span aria-hidden="true">→</span></button><div class="more"><a href="bericht.html">Musterbericht öffnen</a><span>MP4 und Ton über das Plugin</span></div>
+<span class="marker">01 &nbsp; · &nbsp; Video</span><h2>Schnittkontrolle</h2>
+<p>Finde Zeitfehler in deinen Untertiteln und speichere die Korrekturen als Kopie.</p>
+<a class="primary" href="start.html#srt">Eigene SRT prüfen <span aria-hidden="true">→</span></a><div class="more"><button data-open="captions">Zwei Zeitfehler finden</button><a href="bericht.html">Musterbericht öffnen</a></div>
+</div></article>
+<article>
+<img src="assets/fallprobe.svg" alt="Eine Gondel über dem Bergwald" width="500" height="250">
+<div class="body">
+<span class="marker">02 &nbsp; · &nbsp; Krimi</span><h2>Fallprobe</h2>
+<p>Welche Gondel birgt das Original? Beginne mit „Elf Sekunden“ oder wähle eine schwierigere Spur.</p>
+<a class="primary" href="elf-sekunden.html">Elf Sekunden spielen <span aria-hidden="true">→</span></a><div class="more"><a href="faehre.html">Mittel · Die letzte Fähre</a><a href="schliessfach.html">Schwer · Postlagernd</a></div>
 </div></article>
 <article>
 <img src="assets/pruefgespraech.svg" width="500" height="250" alt="Notizkarte mit einer Rückfrage">
@@ -44,12 +56,12 @@
 <p class="footnote">Die Demos laufen lokal im Browser. Sie laden keine Eingaben hoch.</p>
 <section id="install">
 <div><p class="marker">Für Codex</p><h2>Dein Werkzeug wählen</h2>
-<p>Öffne nach dem Entpacken den Ordner mit der Haupt-README im Terminal. Mit einer passenden Codex-CLI fügst du den lokalen Katalog einmal hinzu und installierst das gewünschte Plugin.</p>
+<p id="setup">Öffne nach dem Entpacken den Ordner mit der Haupt-README im Terminal. Mit einer passenden Codex-CLI fügst du den lokalen Katalog einmal hinzu und installierst das gewünschte Plugin.</p>
 <p>Für die Python-Werkzeuge brauchst du Python ab 3.9. Videos benötigen zusätzlich FFprobe, die Lautheitsmessung auch FFmpeg. Das Prüfgespräch läuft in einem KI-Chat. Verwende dort nur geeignete Lerntexte.</p></div>
 <div class="terminal">
-<label for="plugin">Plugin auswählen</label><select id="plugin"><option value="fallprobe">Fallprobe</option><option value="schnittkontrolle">Schnittkontrolle</option><option value="pruefgespraech">Prüfgespräch</option></select>
+<label for="plugin">Plugin auswählen</label><select id="plugin"><option value="schnittkontrolle">Schnittkontrolle</option><option value="fallprobe">Fallprobe</option><option value="pruefgespraech">Prüfgespräch</option></select>
 <pre id="cmd">codex plugin marketplace add .
-codex plugin add fallprobe@spurkauz</pre>
+codex plugin add schnittkontrolle@spurkauz</pre>
 <button class="copy" id="copy">Befehle kopieren</button>
 <p id="use"></p></div>
 </section>

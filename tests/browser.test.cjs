@@ -179,3 +179,87 @@ test("Browser und Python liefern denselben Plan samt IDs und Fälligkeit",()=>{
   fs.rmdirSync(folder);
  }
 });
+
+const {scanSrt,issueText} = require("../docs/assets/studio.js");
+const startPage=read("docs/start.html");
+const edits = require("node:vm").runInNewContext(
+  startPage.split("<script>")[1].split("</script>")[0]
+    .match(/function timecode\(ms\)[\s\S]*?function asSrtCopy\([\s\S]*?\n\}/)[0] +
+    "\n({proposeEdit,asSrtCopy,timecode})"
+);
+function proposal(srt, limit, kind) {
+  const report=scanSrt(srt,limit);
+  const issue=report.issues.find(i=>i.kind===kind);
+  assert.ok(issue,"Befund fehlt: "+kind);
+  return edits.proposeEdit(report,issue);
+}
+test("Beide Browseransichten verwenden genau dieselbe Zeitprüfung",()=>{
+  for (const fn of [scanSrt, issueText, checkTimes]) assert.ok(startPage.includes(fn.toString()));
+});
+test("Die Zeitkorrekturen im Beispiel verändern weder Wörter noch andere Zeitmarken",()=>{
+  const text="\uFEFF\n  "+sample.replace(/\n\n/g,"\n  \n\n")+"\n";
+  const first=proposal(text,5000,"overlap");
+  assert.equal(first.output,text.replace("01,200","01,400"));
+  const last=proposal(first.output,5000,"late");
+  assert.equal(last.output,first.output.replace("05,600","05,000"));
+  assert.deepEqual(checkTimes(last.output,5000,true),[]);
+});
+test("Ein Verschieben darf weder einen Untertitel leeren noch einen neuen Tempofehler erzeugen",()=>{
+  for (const start of ["01,350","01,410","02,200"]){
+    const t=sample.replace("01,400",start).replace("01,200","00,900").replace("03,000\nUm","01,410\nUm");
+    assert.equal(proposal(t,5000,"overlap").output,undefined);
+  }
+  for(const ms of [2200,3000,3500,4000]){
+    const r=scanSrt(sample,ms), i=r.issues.find(x=>x.kind==="late"&&x.index===2);
+    assert.equal(edits.proposeEdit(r,i).output,undefined);
+  }
+});
+test("Tempo nur bei bekanntem Platz verlängern, auch bei unsortierten Zeiten",()=>{
+  const one="1\n00:00:00,000 --> 00:00:01,000\n123456789012345678";
+  const tail="\n\n2\n00:00:01,059 --> 00:00:02,000\nGut";
+  assert.equal(proposal(one,null,"fast").output,undefined);
+  assert.equal(proposal(one,1058,"fast").output,undefined);
+  assert.equal(proposal(one+tail.replace("01,059","01,058"),null,"fast").output,undefined);
+  assert.equal(proposal(one+tail+"\n\n3\n00:00:00,500 --> 00:00:03,000\nSpät",null,"fast").output,undefined);
+  assert.equal(proposal(one+tail+"\n\n3\nKaputt",null,"fast").output,undefined);
+  assert.deepEqual(checkTimes(proposal(one+tail,null,"fast").output,null,true),[]);
+  assert.deepEqual(checkTimes(proposal(one,1059,"fast").output,1059,true),[]);
+});
+test("Nur geeignete Wortabstände umbrechen, Text und Tempo erhalten",()=>{
+  const h="1\n00:00:00,000 --> 00:00:02,000\n";
+  const sentence="Die Uhr am Bahnsteig geht drei Minuten vor.";
+  const fixed=proposal(h+sentence,null,"long");
+  assert.equal(fixed.after.replace("\n"," "),sentence);
+  assert.ok(fixed.after.split("\n").every(row=>row.length<=36));
+  const result=checkTimes(fixed.output,null,true);
+  assert.equal(result.length,1);
+  assert.match(result[0],/21,5 Zeichen/);
+  for(const line of ["x".repeat(37),"<i>"+sentence+"</i>",sentence+" "+sentence,sentence.replace("Uhr ","Uhr  ")]){
+    assert.equal(proposal(h+line,null,"long").output,undefined);
+  }
+});
+test("Zeitreihenfolge und tatsächliche Überschneidungsdauer unterscheiden",()=>{
+  const a="1\n00:00:00,000 --> 00:00:07,000\nEins\n\n2\n00:00:01,500 --> 00:00:02,000\nZwei";
+  assert.match(checkTimes(a,null)[0],/500 ms/);
+  const b=a.replace("00,000","03,000");
+  assert.match(checkTimes(b,null)[0],/Reihenfolge/);
+  assert.equal(proposal(a,null,"overlap").output,undefined);
+  assert.equal(edits.timecode(360000123),"100:00:00,123");
+});
+test("UTF-8-Markierung und Zeilenende einer Kopie bewahren",()=>{
+  for(const bom of [false,true])for(const eol of ["\n","\r\n","\r"]){
+    const s="Äußerst gut 👀\n2 < 3\n";
+    assert.equal(edits.asSrtCopy(s,{bom,eol}),(bom?"\uFEFF":"")+s.replace(/\n/g,eol));
+  }
+  assert.match(checkTimes("1\n00:00:00,000 --> 00:00:02,000\nA\0B",null)[0],/Nullzeichen/);
+});
+test("Adressen ohne Hashtag verweisen auf die richtige Probe und ihr eigenes Bild",()=>{
+  for(const name of ["srt","pruefgespraech","fallprobe"]){
+    const page=read("docs/"+name+"/index.html");
+    assert.ok(page.includes('url=../start.html#'+name+'"'));
+    const img=name==="srt"?"schnittkontrolle":name;
+    assert.ok(page.includes('/assets/'+img+'-social.png"'));
+    const png=fs.readFileSync(path.join(__dirname,"../docs/assets/"+img+"-social.png"));
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1280,640]);
+  }
+});
