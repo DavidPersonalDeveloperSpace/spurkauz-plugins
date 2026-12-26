@@ -1,6 +1,8 @@
 # Spurkauz
 
-Three independently installable Codex plugins. The learning prompts, game and interfaces are in German. Download and extract the complete project, then open [docs/index.html](docs/index.html) locally to try the browser demos.
+**[Check an SRT file in your browser](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html#srt)**. Choose a UTF-8 subtitle file or paste the text. The check runs locally and flags overlapping captions, missing text and fast reading speeds. Enter the video duration in milliseconds to check the last timestamp against the end of the video.
+
+Spurkauz includes three independently installable Codex plugins. The interfaces and examples are in German. For offline use, extract [the complete archive](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/releases/latest) and open [docs/index.html](docs/index.html).
 
 | Plugin | What it does |
 |---|---|
@@ -8,7 +10,14 @@ Three independently installable Codex plugins. The learning prompts, game and in
 | [Schnittkontrolle](plugins/schnittkontrolle/README.md) | Scans export folders for MP4/SRT issues, duplicates and readability. Measures loudness on request and exports an HTML report. |
 | [Prüfgespräch](plugins/pruefgespraech/README.md) | Guides an oral mock exam using supplied material. Changes a single fact and schedules follow-up practice. |
 
-In the extracted root folder, register the local catalogue in a compatible Codex CLI, then select the plugin you want. For example, to install Fallprobe, run
+Install the subtitle checker directly from GitHub with a compatible Codex CLI.
+
+```sh
+codex plugin marketplace add DavidPersonalDeveloperSpace/spurkauz-plugins
+codex plugin add schnittkontrolle@spurkauz
+```
+
+Alternatively, register the catalogue from the extracted root folder. For example, to install Fallprobe, run
 
 ```sh
 codex plugin marketplace add .
@@ -18,6 +27,10 @@ codex plugin add fallprobe@spurkauz
 For the others, replace `fallprobe` with `schnittkontrolle` or `pruefgespraech`. Single-plugin archives have separate catalogue names and include their own commands. The Python utilities require Python 3.9+. Video checks use FFprobe. The optional loudness check uses FFmpeg. Local scripts and offline pages do not upload files. AI chat processing depends on your provider.
 
 [MIT](LICENSE) covers the code, the skill instructions and technical documentation. See [additional terms](HINWEISE.md) for the three stories, artwork and branding.
+
+## Maintenance and feedback
+
+[@davidamon09-ui](https://github.com/davidamon09-ui) is the primary maintainer and handles bug reports, testing and releases. [Report a bug](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/issues/new?template=fehler.md) or [suggest an improvement after using a tool](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/issues/new?template=rueckmeldung.md). English and German are welcome. Issues are public, so please use fictional examples and keep original files private.
 
 ## Try the German examples
 

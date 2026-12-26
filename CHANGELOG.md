@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.0.1
+
+- Schnittkontrolle meldet „Text fehlt.“, wenn ein Untertitel nur leere Formatierungen wie `<i></i>` enthält. Das gilt im Browser und im Python-Skript auch bei ausgeschalteter Lesbarkeitsprüfung.
+- Die Browserprobe öffnet eigene SRT-Dateien lokal. Die fünf Sekunden der Übung werden beim Wechsel zu eigenen Untertiteln zurückgesetzt. Ohne Laufzeit entfällt nur der Vergleich mit dem Videoende.
+- Die Anleitungen führen direkt zur Installation aus GitHub und zur Rückmeldung nach einer eigenen Aufgabe.
+
 ## 1.0.0
 
 - Fallprobe prüft jetzt auch Zeitfolgen und Zifferncodes. Ein optionaler strenger Modus erkennt eine Tabellenabkürzung. Drei eigenständige Spiele sind enthalten.

@@ -33,7 +33,7 @@ def subtitles(text, duration_ms, limits=None):
         if not match:
             problems.append(prefix + "Zeitangabe fehlt oder ist ungültig.")
             continue
-        if not any(s.strip() for s in lines[2:]):
+        if not any(auswertung.visible_text(s) for s in lines[2:]):
             problems.append(prefix + "Text fehlt.")
         if any("-->" in s for s in lines[2:]):
             problems.append(prefix + "Möglicherweise fehlt eine Leerzeile vor einer Zeitangabe.")

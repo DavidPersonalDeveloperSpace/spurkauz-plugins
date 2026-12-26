@@ -1,9 +1,10 @@
 "use strict";
 
 function checkTimes(text, limit, readability=false) {
-  if (!Number.isSafeInteger(limit) || limit < 1) return ["Bitte eine positive ganze Laufzeit angeben."];
+  if (limit !== null && (!Number.isSafeInteger(limit) || limit < 1)) return ["Bitte eine positive ganze Laufzeit angeben."];
   const body = text.replace(/\r\n?/g, "\n").trim();
   if (!body) return ["Der Untertiteltext fehlt."];
+  if (text.length > 100000) return ["Bitte höchstens 100.000 Zeichen auf einmal prüfen."];
   const problems = [];
   const stamp = "(\\d{2,3}):([0-5]\\d):([0-5]\\d),(\\d{3})";
   const pair = new RegExp("^" + stamp + "[ \\t]+-->[ \\t]+" + stamp + "$");
@@ -16,13 +17,13 @@ function checkTimes(text, limit, readability=false) {
     const m = (lines[1] || "").trim().match(pair);
     if (!m) { problems.push(start+"Zeitangabe fehlt oder ist ungültig."); return; }
     const a = time(m,1), b = time(m,5);
-    if (!lines.slice(2).some(x => x.trim())) problems.push(start + "Text fehlt.");
+    const visible=lines.slice(2).map(l=>l.replace(/<\/?(?:i|b|u|font)(?:\s+[^>]*)?>/gi,"").trim().normalize("NFC")).filter(Boolean);
+    if (!visible.length) problems.push(start + "Text fehlt.");
     if (lines.slice(2).some(x => x.includes("-->"))) problems.push(start + "Vor der nächsten Zeitangabe fehlt eventuell eine Leerzeile.");
     if (a >= b) problems.push(start + "Ende liegt nicht nach dem Start.");
     if (a < prev) problems.push(start + "Überschneidung oder falsche Reihenfolge (" + (prev-a) + " ms).");
-    if (b > limit) problems.push(start + "Endet " + (b-limit) + " ms nach dem Video.");
+    if (limit !== null && b > limit) problems.push(start + "Endet " + (b-limit) + " ms nach dem Video.");
     if(readability){
-      const visible=lines.slice(2).map(l=>l.replace(/<\/?(?:i|b|u|font)(?:\s+[^>]*)?>/gi,"").trim().normalize("NFC")).filter(Boolean);
       if(visible.length>2) problems.push(start+visible.length+" Zeilen. Auf zwei Zeilen kürzen oder teilen.");
       const max=Math.max(0,...visible.map(l=>[...l].length));
       if(max>36) problems.push(start+"Längste Zeile hat "+max+" Zeichen. Ziel höchstens 36.");
@@ -63,11 +64,20 @@ function init() {
   };
   const sample=$("subtitles").defaultValue;
   const clear=()=>{$("feedback").textContent=""};
-  $("subtitles").oninput=$("duration").oninput=$("readability").onchange=clear;
+  const duration=$("duration");
+  let demoLength=true;
+  duration.oninput=()=>{demoLength=false;clear()};
+  $("subtitles").oninput=()=>{
+    if(demoLength && $("subtitles").value!==sample){duration.value="";demoLength=false}
+    clear();
+  };
+  $("readability").onchange=clear;
   $("check").onclick=()=>{
-    const issues=checkTimes($("subtitles").value,Number($("duration").value),$("readability").checked);
+    const limit=duration.value==="" && !duration.validity.badInput ? null : duration.valueAsNumber;
+    const issues=checkTimes($("subtitles").value,limit,$("readability").checked);
     $("feedback").classList.toggle("bad",issues.length>0);
-    $("feedback").textContent=issues.join("\n")||"Die Zeitangaben passen. Prüfe beim Abspielen noch Wortlaut und Synchronität.";
+    $("feedback").textContent=(issues.join("\n")||"Die Zeitangaben passen. Prüfe beim Abspielen noch Wortlaut und Synchronität.")
+      +(limit===null?"\nKein Vergleich mit dem Videoende.":"");
     $("feedback").scrollIntoView({block:"nearest"});
   };
   const corrected=sample.replace("01,200","01,400").replace("05,600","05,000");
@@ -76,9 +86,9 @@ function init() {
     if(![sample,corrected].includes($("subtitles").value)||$("duration").value!=="5000"){
       saved=[$("subtitles").value,$("duration").value];$("recall").hidden=false;
     }
-    $("subtitles").value=sample;$("duration").value=5000;clear();
+    $("subtitles").value=sample;duration.value=5000;demoLength=true;clear();
   };
-  $("recall").onclick=()=>{if(saved){[$("subtitles").value,$("duration").value]=saved;$("recall").hidden=true;clear()}};
+  $("recall").onclick=()=>{if(saved){[$("subtitles").value,duration.value]=saved;demoLength=false;$("recall").hidden=true;clear()}};
   $("correct").onclick=()=>{
     $("reset").click();
     $("subtitles").value=corrected;
