@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:02,000
+Die letzte Fähre legt ab.
+
+2
+00:00:01,800 --> 00:00:04,000
+Das Tor ist geschlossen.

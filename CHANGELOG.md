@@ -1,5 +1,9 @@
 # Änderungen
 
+## Im Hauptzweig
+
+- Die [SRT-Integration](integrations/srt/README.md) prüft einzelne Dateien oder alle in Git erfassten Untertitel. Sie enthält eine optionale Vorlage für Pull Requests und zwei kleine Testdateien.
+
 ## 1.0.1
 
 - Schnittkontrolle meldet „Text fehlt.“, wenn ein Untertitel nur leere Formatierungen wie `<i></i>` enthält. Das gilt im Browser und im Python-Skript auch bei ausgeschalteter Lesbarkeitsprüfung.

@@ -2,6 +2,8 @@
 
 **[Check and edit an SRT file in your browser](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/srt/)**. Choose a UTF-8 subtitle file or paste the text. Review individual findings, preview a suggested change and save a separate copy. Your file stays on your device. Enter the video length in milliseconds to check the final timestamp. Choose **Beispiel prüfen** to try the two timing fixes on our sample.
 
+**[Check subtitles locally or on pull requests](integrations/srt/README.md)**. The standalone Python checker catches overlapping cues and missing text. Try the passing and failing examples side by side. No Codex installation, API key or video required.
+
 Spurkauz includes three independently installable Codex plugins. The interfaces and examples are in German. For offline use, extract [the current source archive](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/archive/refs/heads/main.zip) and open [docs/index.html](docs/index.html).
 
 | Plugin | What it does |

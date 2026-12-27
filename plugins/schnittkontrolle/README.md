@@ -10,6 +10,8 @@ Entdecke technische Probleme in fertigen 9:16-Videos und externen Untertiteln vo
 
 [Eigene Untertitel im Browser prüfen](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/start.html#srt). Öffne eine SRT-Datei in UTF-8 oder füge den Inhalt ein. Für den Vergleich mit dem Videoende kannst du die Laufzeit ergänzen. Ein Block, der nur Formatierung wie `<i></i>` enthält, erhält den Hinweis „Text fehlt.“ Die Datei bleibt auf deinem Gerät.
 
+Für Git-Projekte gibt es eine [separate SRT-Prüfung mit GitHub-Actions-Vorlage](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/tree/main/integrations/srt). Sie funktioniert ohne Video und ohne Plugin-Installation.
+
 Befehle im Pluginordner neben dieser README ausführen. Für die Textprüfung genügt Python ab 3.9.
 
 ```sh

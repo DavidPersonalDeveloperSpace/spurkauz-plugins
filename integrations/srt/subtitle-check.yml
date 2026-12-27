@@ -1,0 +1,20 @@
+name: Spurkauz subtitles
+on:
+  pull_request:
+    paths:
+      - '**/*.[sS][rR][tT]'
+      - 'tools/spurkauz/**'
+      - '.github/workflows/subtitle-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  subtitles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check tracked SRT files
+        run: python3 -I -B tools/spurkauz/check.py

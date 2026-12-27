@@ -35,6 +35,11 @@ def allowed():
              "docs/index.html", "docs/start.html", "docs/elf-sekunden.html", "tests/test_plugins.py", "tests/test_release.py",
              "tests/browser.test.cjs", "tests/test_erweiterungen.py", "tools/release.py", "tools/pages.py",
              "docs/faehre.html", "docs/schliessfach.html", "docs/bericht.html", "docs/lernraum.html"}
+    files.add("tests/test_integration.py")
+    for item in ("README.md", "subtitle-check.yml", "examples/good.srt", "examples/overlap.srt",
+                 "tools/spurkauz/check.py", "tools/spurkauz/vendor/LICENSE",
+                 "tools/spurkauz/vendor/pruefen.py", "tools/spurkauz/vendor/auswertung.py"):
+        files.add("integrations/srt/" + item)
     for asset in ("banner.png", "kauz.svg", "studio.css", "studio.js"):
         files.add("docs/assets/" + asset)
     files.add("docs/assets/spurkauz-social.png")

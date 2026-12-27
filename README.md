@@ -6,6 +6,8 @@ Prüfe Untertitel vor dem Export, teste die Lösung eines Krimis oder übe für 
 
 **[Eigene SRT prüfen und korrigieren](https://davidpersonaldeveloperspace.github.io/spurkauz-plugins/srt/)** · Wähle eine Datei aus oder füge Text ein. Gehe zum betroffenen Untertitel, prüfe den Vorschlag und speichere eine separate Kopie. Die Datei bleibt auf deinem Gerät.
 
+**[Untertitel in Git und GitHub Actions prüfen](integrations/srt/README.md)** · Der Python-Prüfer findet unter anderem Überlappungen und leere Untertitel. Er arbeitet auch ohne Video, Codex oder API-Schlüssel. Die mitgelieferten Beispiele zeigen, wie ein Versatz von 200 ms eine Prüfung scheitern lässt.
+
 Ohne Datei ausprobieren? Wähle **Beispiel prüfen**. Ein Untertitel beginnt 200 ms zu früh, der letzte endet 600 ms nach dem Video. Übernimm die Vorschläge einzeln und prüfe das Ergebnis. Die letzten 20 übernommenen Vorschläge kannst du schrittweise zurücknehmen, bis du den Text selbst bearbeitest.
 
 [English guide](README.en.md) · [Aktuelle Downloads](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/releases/latest) · [Fehler melden](https://github.com/DavidPersonalDeveloperSpace/spurkauz-plugins/issues/new?template=fehler.md)
